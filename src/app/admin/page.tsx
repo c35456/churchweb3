@@ -40,57 +40,7 @@ export default function AdminPage() {
       return script;
     };
 
-    // Load Netlify Identity
-    loadScript('https://identity.netlify.com/v1/netlify-identity-widget.js', () => {
-      console.log('Netlify Identity loaded');
-      if (window.netlifyIdentity) {
-        // Initialize Identity
-        window.netlifyIdentity.init();
-        
-        window.netlifyIdentity.on('init', (user: any) => {
-          console.log('Netlify Identity initialized', user);
-          
-          // If there's an invite/confirmation token in the URL, handle it
-          const hash = window.location.hash;
-          if (hash.includes('invite_token=') || hash.includes('confirmation_token=')) {
-            // The widget will handle the token automatically
-            // After successful confirmation, refresh user state
-            window.netlifyIdentity.on('login', () => {
-              // Refresh the user to get updated confirmation status
-              window.netlifyIdentity.refresh().then(() => {
-                window.location.href = '/admin/';
-              });
-            });
-          } else if (!user) {
-            // Show login modal if no user
-            window.netlifyIdentity.on('login', () => {
-              window.location.href = '/admin/';
-            });
-          } else if (user) {
-            // User is logged in - check if email is confirmed
-            if (!user.email_confirmed) {
-              console.log('User email not confirmed, attempting to refresh...');
-              // Try refreshing the user state
-              window.netlifyIdentity.refresh().then((refreshedUser: any) => {
-                console.log('Refreshed user:', refreshedUser);
-                // If still not confirmed, try to proceed anyway (workaround)
-                if (!refreshedUser || !refreshedUser.email_confirmed) {
-                  console.warn('Email not confirmed, but proceeding anyway...');
-                  // Force proceed - the CMS might still work
-                }
-              }).catch((err: any) => {
-                console.error('Error refreshing user:', err);
-                // Proceed anyway
-              });
-            }
-            // User is logged in and confirmed (or we're proceeding anyway)
-            console.log('User logged in, loading CMS...');
-          }
-        });
-      }
-    });
-
-    // Load Decap CMS
+    // Load Decap CMS (GitHub OAuth is handled automatically by Decap CMS)
     loadScript('https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js', () => {
       console.log('Decap CMS script loaded');
       console.log('window.CMS:', window.CMS);

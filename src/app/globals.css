@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Theme Colors - Fallback values (overridden by ColorSystem from settings.json) */
+    /* These defaults are only used if settings are not provided */
+    --primary: 207 29% 31%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary color - Fallback (overridden by ColorSystem) */
+    --secondary: 202 27% 50%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Accent color - Fallback (overridden by ColorSystem) */
+    --accent: 28 29% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Semantic Colors - Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 207 29% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 207 29% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 29% 15%;
+    
+    --muted: 207 20% 96%;
+    --muted-foreground: 207 10% 45%;
+    
+    --border: 207 15% 85%;
+    --input: 207 15% 85%;
+    --ring: 207 29% 31%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Primary Theme Colors - Dark Mode - Fallback values (Brightened) */
+    /* Note: ColorSystem dynamically adjusts these based on settings colors for proper contrast */
+    --primary: 202 55% 70%;
+    --primary-foreground: 207 35% 5%;
+    
+    --secondary: 202 50% 65%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 28 50% 65%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Semantic Colors - BRIGHT backgrounds with no dark shading */
+    --background: 207 15% 85%;
+    --foreground: 207 40% 10%;
+    
+    --card: 207 12% 92%;
+    --card-foreground: 207 40% 10%;
+    
+    --popover: 207 12% 92%;
+    --popover-foreground: 207 40% 10%;
+    
+    --muted: 207 8% 96%;
+    --muted-foreground: 207 30% 20%;
+    
+    --border: 207 12% 82%;
+    --input: 207 12% 82%;
+    --ring: 202 55% 70%;
+    
+    --destructive: 0 90% 65%;
+    --destructive-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1, "kern" 1;
+    font-kerning: normal;
+    letter-spacing: -0.011em;
+    line-height: 1.6;
+  }
+  
+  /* Modern typography improvements */
+  h1, h2, h3, h4, h5, h6 {
+    font-feature-settings: "rlig" 1, "calt" 1, "kern" 1;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  
+  p {
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+  
+  /* Enhanced hyperlink styling */
+  a:not([class]) {
+    @apply text-secondary hover:text-primary underline-offset-4 transition-all duration-200;
+    position: relative;
+  }
+  
+  a:not([class]):hover {
+    @apply underline;
+  }
+  
+  /* Modern focus states */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+    outline: none;
+  }
+  
+  /* Smooth transitions for all interactive elements */
+  button, a, input, textarea, select {
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  /* Better image rendering */
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+  
+  /* Subtle color wash for better visual depth */
+  .card-gradient-primary {
+    @apply bg-gradient-to-br from-card via-primary/8 to-secondary/5 backdrop-blur-sm;
+  }
+  
+  .card-gradient-secondary {
+    @apply bg-gradient-to-br from-card via-secondary/8 to-primary/5 backdrop-blur-sm;
+  }
+  
+  /* Modern glassmorphism utility */
+  .glass {
+    @apply bg-card/80 backdrop-blur-md border border-border/50;
+  }
+  
+  /* Refined shadows */
+  .shadow-modern {
+    box-shadow: 
+      0 1px 3px 0 rgba(0, 0, 0, 0.05),
+      0 4px 12px 0 rgba(0, 0, 0, 0.08),
+      0 0 0 1px rgba(0, 0, 0, 0.02);
+  }
+  
+  .shadow-modern-lg {
+    box-shadow: 
+      0 4px 6px -1px rgba(0, 0, 0, 0.05),
+      0 12px 24px -2px rgba(0, 0, 0, 0.1),
+      0 0 0 1px rgba(0, 0, 0, 0.03);
+  }
+  
+  /* Smooth scrollbar (modern browsers) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-primary/30;
+    transition: background-color 0.2s ease;
+  }
+}
+
+@layer components {
+  .font-cinzel {
+    font-family: var(--font-cinzel), serif;
+  }
+
+  .font-sans {
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  /* Statement of Faith Styling */
+  .statement-of-faith-content .statement-of-faith {
+    @apply space-y-10;
+  }
+
+  .statement-of-faith-content section {
+    @apply mb-10 pb-8 border-b border-primary/30 last:border-b-0;
+  }
+
+  .statement-of-faith-content h2 {
+    @apply text-3xl font-bold text-primary mb-6 font-cinzel mt-8 first:mt-0;
+  }
+
+  .statement-of-faith-content h3 {
+    @apply text-2xl font-semibold text-primary mt-6 mb-4;
+  }
+
+  .statement-of-faith-content p {
+    @apply text-foreground leading-relaxed mb-4;
+  }
+
+  .statement-of-faith-content sup {
+    @apply text-xs text-secondary font-medium;
+  }
+
+  .statement-of-faith-content .scripture-references {
+    @apply mt-8 pt-6 border-t border-primary/30 text-sm text-muted-foreground;
+  }
+
+  .statement-of-faith-content .scripture-references p {
+    @apply mb-1;
+  }
+
+  .statement-of-faith-content .scripture-references strong {
+    @apply font-semibold text-foreground;
+  }
+
+  /* Accordion-specific styling */
+  .statement-of-faith-accordion .statement-of-faith-content section {
+    @apply mb-6 pb-6 border-b border-primary/30 last:border-b-0;
+  }
+
+  .statement-of-faith-accordion .statement-of-faith-content h2 {
+    @apply text-2xl font-bold text-primary mb-4 font-cinzel mt-0;
+  }
+
+  .statement-of-faith-accordion .statement-of-faith-content h3 {
+    @apply text-xl font-semibold text-primary mt-4 mb-3;
+  }
+}

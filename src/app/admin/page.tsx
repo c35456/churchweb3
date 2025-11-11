@@ -66,15 +66,25 @@ export default function AdminPage() {
             window.netlifyIdentity.on('login', () => {
               window.location.href = '/admin/';
             });
-          } else if (user && !user.email_confirmed) {
-            // User is logged in but email not confirmed - refresh to check
-            console.log('User email not confirmed, refreshing...');
-            window.netlifyIdentity.refresh().then((refreshedUser: any) => {
-              console.log('Refreshed user:', refreshedUser);
-              if (!refreshedUser || !refreshedUser.email_confirmed) {
-                console.warn('Email still not confirmed. Please confirm in Netlify dashboard.');
-              }
-            });
+          } else if (user) {
+            // User is logged in - check if email is confirmed
+            if (!user.email_confirmed) {
+              console.log('User email not confirmed, attempting to refresh...');
+              // Try refreshing the user state
+              window.netlifyIdentity.refresh().then((refreshedUser: any) => {
+                console.log('Refreshed user:', refreshedUser);
+                // If still not confirmed, try to proceed anyway (workaround)
+                if (!refreshedUser || !refreshedUser.email_confirmed) {
+                  console.warn('Email not confirmed, but proceeding anyway...');
+                  // Force proceed - the CMS might still work
+                }
+              }).catch((err: any) => {
+                console.error('Error refreshing user:', err);
+                // Proceed anyway
+              });
+            }
+            // User is logged in and confirmed (or we're proceeding anyway)
+            console.log('User logged in, loading CMS...');
           }
         });
       }

@@ -386,7 +386,7 @@ export default function AdminPage() {
         setPages(prev => {
             const page = prev[pageSlug] || { title: "", blocks: [] };
             const blocks = page.blocks.map(block => 
-                block.id === blockId ? { ...block, ...updates } : block
+                block.id === blockId ? { ...block, ...updates } as PageBlock : block
             );
             return {
                 ...prev,

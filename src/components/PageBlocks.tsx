@@ -15,6 +15,7 @@ type PageBlocksProps = {
         meetingLocation?: string;
         showMeetingLocation?: boolean;
         serviceTime?: string;
+        contactFormUrl?: string;
     };
 };
 
@@ -123,7 +124,7 @@ export default function PageBlocks({ blocks, settings }: PageBlocksProps) {
                                     )}
                                     <p>
                                         <strong className="text-primary">Send us a message:</strong>{" "}
-                                        <ContactEmailButton />
+                                        <ContactEmailButton formUrl={settings?.contactFormUrl} />
                                     </p>
                                     {settings?.showChurchOffice && settings?.churchOffice && (
                                         <p>

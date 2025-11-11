@@ -76,6 +76,8 @@ export async function getSiteSettings() {
     heroImages: Array<{ url: string }> | null;
     footerNavigation: Array<{ label: string; href: string }> | null;
     footerResources: Array<{ label: string; href: string }> | null;
+    contactFormUrl: string;
+    sermonsUrl: string;
   }>('/site-setting?populate=*');
   
   if (!data) {
@@ -252,8 +254,48 @@ export async function getSiteSettings() {
       if (!url) return '';
       return url.startsWith('http') ? url : (url.startsWith('/uploads/') ? url : `/uploads/${url}`);
     }).filter(Boolean),
-    footerNavigation: data.footerNavigation || null,
-    footerResources: data.footerResources || null,
+    footerNavigation: (() => {
+      // Handle component data from Strapi
+      if (!data.footerNavigation) return null;
+      if (Array.isArray(data.footerNavigation)) {
+        // Components are returned as arrays of objects with label and href
+        return data.footerNavigation.map((item: any) => ({
+          label: item.label || item.Label || '',
+          href: item.href || item.Href || '',
+        })).filter((item: any) => item.label && item.href);
+      }
+      // Fallback for JSON format
+      if (typeof data.footerNavigation === 'string') {
+        try {
+          return JSON.parse(data.footerNavigation);
+        } catch {
+          return null;
+        }
+      }
+      return data.footerNavigation;
+    })(),
+    footerResources: (() => {
+      // Handle component data from Strapi
+      if (!data.footerResources) return null;
+      if (Array.isArray(data.footerResources)) {
+        // Components are returned as arrays of objects with label and href
+        return data.footerResources.map((item: any) => ({
+          label: item.label || item.Label || '',
+          href: item.href || item.Href || '',
+        })).filter((item: any) => item.label && item.href);
+      }
+      // Fallback for JSON format
+      if (typeof data.footerResources === 'string') {
+        try {
+          return JSON.parse(data.footerResources);
+        } catch {
+          return null;
+        }
+      }
+      return data.footerResources;
+    })(),
+    contactFormUrl: data.contactFormUrl || '',
+    sermonsUrl: data.sermonsUrl || '',
   };
 }
 

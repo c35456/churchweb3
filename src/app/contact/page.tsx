@@ -39,7 +39,7 @@ export default async function ContactPage() {
                             </p>
                             <p>
                                 <strong className="text-primary">Send us a message:</strong>{" "}
-                                <ContactEmailButton />
+                                <ContactEmailButton formUrl={settings.contactFormUrl} />
                             </p>
                         </div>
                     </div>

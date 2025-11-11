@@ -30,6 +30,14 @@ export const colorScheme = {
         usage: "Highlights, CTAs, special emphasis"
     },
     
+    // Professional accent color (deep teal - sophisticated and modern)
+    goldAccent: {
+        hex: "#2D7A7A",
+        hsl: "180 45% 32%", // Deep professional teal
+        name: "Professional Accent",
+        usage: "Premium elements, special highlights, elegant accents"
+    },
+    
     // Neutral palette for backgrounds and text
     neutrals: {
         background: {
@@ -51,6 +59,7 @@ export function getThemeColors() {
         primary: colorScheme.primary.hsl,
         secondary: colorScheme.secondary.hsl,
         accent: colorScheme.accent.hsl,
+        goldAccent: colorScheme.goldAccent.hsl,
     };
 }
 

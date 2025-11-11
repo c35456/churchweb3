@@ -1,66 +1,67 @@
 "use client";
 
-import React, { useState } from "react";
-import { X, Send, Mail, User, MessageSquare } from "lucide-react";
+import React from "react";
+import { X, Mail, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
 
 type ContactFormProps = {
     isOpen: boolean;
     onClose: () => void;
+    formUrl?: string;
 };
 
-export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-    });
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setFormData(prev => ({
-            ...prev,
-            [e.target.name]: e.target.value,
-        }));
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        setSubmitStatus("idle");
-
-        try {
-            const response = await fetch('/api/contact', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData),
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Failed to send message');
-            }
-
-            // Show success message
-            setSubmitStatus("success");
-            setTimeout(() => {
-                onClose();
-                setFormData({ name: "", email: "", subject: "", message: "" });
-                setSubmitStatus("idle");
-            }, 3000);
-        } catch (error: any) {
-            console.error('Contact form error:', error);
-            setSubmitStatus("error");
-        } finally {
-            setIsSubmitting(false);
+export default function ContactForm({ isOpen, onClose, formUrl }: ContactFormProps) {
+    const handleOpenForm = () => {
+        if (formUrl) {
+            // Open Church Center form in a new window
+            window.open(formUrl, '_blank', 'noopener,noreferrer');
+            // Close our modal
+            onClose();
         }
     };
+
+    // If no form URL provided, show a message
+    if (!formUrl) {
+        return (
+            <AnimatePresence>
+                {isOpen && (
+                    <>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={onClose}
+                            className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm"
+                            aria-hidden="true"
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className="fixed inset-0 z-[101] flex items-center justify-center p-4"
+                            onClick={(e) => e.target === e.currentTarget && onClose()}
+                        >
+                            <div className="relative w-full max-w-2xl rounded-2xl border-2 border-primary/30 bg-card shadow-2xl p-8">
+                                <div className="text-center">
+                                    <Mail className="w-12 h-12 text-primary mx-auto mb-4" />
+                                    <h2 className="text-2xl font-bold text-foreground font-cinzel mb-2">Contact Form</h2>
+                                    <p className="text-muted-foreground mb-4">
+                                        Please configure the contact form URL in site settings.
+                                    </p>
+                                    <button
+                                        onClick={onClose}
+                                        className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium"
+                                    >
+                                        Close
+                                    </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </>
+                )}
+            </AnimatePresence>
+        );
+    }
 
     return (
         <AnimatePresence>
@@ -84,9 +85,9 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
                         className="fixed inset-0 z-[101] flex items-center justify-center p-4"
                         onClick={(e) => e.target === e.currentTarget && onClose()}
                     >
-                        <div className="relative w-full max-w-2xl rounded-2xl border-2 border-primary/30 bg-card shadow-2xl">
+                        <div className="relative w-full max-w-2xl rounded-2xl border-2 border-primary/30 bg-card shadow-2xl overflow-hidden">
                             {/* Header */}
-                            <div className="flex items-center justify-between border-b border-border p-6">
+                            <div className="flex items-center justify-between border-b border-border p-6 bg-gradient-to-r from-primary/5 to-secondary/5">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2 bg-primary/10 rounded-lg">
                                         <Mail className="w-5 h-5 text-primary" />
@@ -105,148 +106,38 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
                                 </button>
                             </div>
 
-                            {/* Form */}
-                            <form onSubmit={handleSubmit} className="p-6 space-y-6">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    {/* Name */}
-                                    <div>
-                                        <label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">
-                                            Your Name
-                                        </label>
-                                        <div className="relative">
-                                            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                                            <input
-                                                type="text"
-                                                id="name"
-                                                name="name"
-                                                value={formData.name}
-                                                onChange={handleChange}
-                                                required
-                                                className="w-full pl-10 pr-4 py-3 border border-input rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-                                                placeholder="John Smith"
-                                            />
-                                        </div>
+                            {/* Content */}
+                            <div className="p-8 text-center">
+                                <div className="mb-6">
+                                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                                        <Mail className="w-8 h-8 text-primary" />
                                     </div>
-
-                                    {/* Email */}
-                                    <div>
-                                        <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
-                                            Your Email
-                                        </label>
-                                        <div className="relative">
-                                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                                            <input
-                                                type="email"
-                                                id="email"
-                                                name="email"
-                                                value={formData.email}
-                                                onChange={handleChange}
-                                                required
-                                                className="w-full pl-10 pr-4 py-3 border border-input rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-                                                placeholder="john@example.com"
-                                            />
-                                        </div>
-                                    </div>
+                                    <h3 className="text-xl font-bold text-foreground mb-2 font-cinzel">Ready to Connect?</h3>
+                                    <p className="text-muted-foreground mb-6">
+                                        Click the button below to open our contact form in a new window. You can fill it out at your own pace, and we'll get back to you soon!
+                                    </p>
                                 </div>
 
-                                {/* Subject */}
-                                <div>
-                                    <label htmlFor="subject" className="block text-sm font-semibold text-foreground mb-2">
-                                        Subject
-                                    </label>
-                                    <input
-                                        type="text"
-                                        id="subject"
-                                        name="subject"
-                                        value={formData.subject}
-                                        onChange={handleChange}
-                                        className="w-full px-4 py-3 border border-input rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-                                        placeholder="What is your message about?"
-                                    />
-                                </div>
-
-                                {/* Message */}
-                                <div>
-                                    <label htmlFor="message" className="block text-sm font-semibold text-foreground mb-2">
-                                        Message
-                                    </label>
-                                    <div className="relative">
-                                        <MessageSquare className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
-                                        <textarea
-                                            id="message"
-                                            name="message"
-                                            value={formData.message}
-                                            onChange={handleChange}
-                                            required
-                                            rows={6}
-                                            className="w-full pl-10 pr-4 py-3 border border-input rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
-                                            placeholder="Tell us how we can help you..."
-                                        />
-                                    </div>
-                                </div>
-
-                                {/* Status Message */}
-                                {submitStatus === "success" && (
-                                    <div className="p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg">
-                                        <p className="text-sm text-green-700 dark:text-green-400 font-medium">
-                                            ✓ Your message has been sent successfully! We'll get back to you soon.
-                                        </p>
-                                    </div>
-                                )}
-                                
-                                {submitStatus === "error" && (
-                                    <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg">
-                                        <p className="text-sm text-red-700 dark:text-red-400 font-medium">
-                                            Something went wrong. Please try again or call us directly.
-                                        </p>
-                                    </div>
-                                )}
-
-                                {/* Submit Button */}
-                                <div className="flex items-center gap-3 pt-2">
+                                <div className="flex flex-col sm:flex-row gap-3 justify-center">
                                     <button
-                                        type="submit"
-                                        disabled={isSubmitting || submitStatus === "success"}
-                                        className={cn(
-                                            "flex-1 inline-flex items-center justify-center gap-2",
-                                            "bg-gradient-to-r from-primary via-secondary to-primary",
-                                            "text-white font-semibold rounded-lg px-6 py-3",
-                                            "shadow-lg shadow-primary/25 transition-all duration-300",
-                                            "hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/40",
-                                            "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100",
-                                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                                        )}
+                                        onClick={handleOpenForm}
+                                        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary via-secondary to-primary text-white font-bold rounded-lg px-8 py-4 shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/40 active:scale-95"
                                     >
-                                        {isSubmitting ? (
-                                            <>
-                                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                                                Sending...
-                                            </>
-                                        ) : submitStatus === "success" ? (
-                                            <>
-                                                <Send className="w-5 h-5" />
-                                                Message Sent!
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Send className="w-5 h-5" />
-                                                Send Message
-                                            </>
-                                        )}
+                                        <span>Open Contact Form</span>
+                                        <ExternalLink className="w-5 h-5" />
                                     </button>
                                     <button
-                                        type="button"
                                         onClick={onClose}
-                                        className="px-6 py-3 border border-input rounded-lg bg-background text-foreground hover:bg-muted transition-colors font-medium"
+                                        className="px-8 py-4 border-2 border-primary/30 rounded-lg bg-background text-foreground hover:bg-muted transition-colors font-medium"
                                     >
                                         Cancel
                                     </button>
                                 </div>
 
-                                <p className="text-xs text-muted-foreground text-center">
-                                    We'll respond to your message as soon as possible.
+                                <p className="text-xs text-muted-foreground mt-6">
+                                    This form is powered by Planning Center. Your information will be securely submitted.
                                 </p>
-                            </form>
+                            </div>
                         </div>
                     </motion.div>
                 </>
@@ -254,4 +145,3 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
         </AnimatePresence>
     );
 }
-

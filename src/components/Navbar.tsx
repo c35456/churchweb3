@@ -12,17 +12,12 @@ type NavbarProps = {
         churchName?: string;
         logo?: string;
         showChurchNameInNavbar?: boolean;
+        sermonsUrl?: string;
     };
     className?: string;
 };
 
-const NAV_ITEMS: Array<{ label: string; href: string }> = [
-    { label: "Home", href: "/" },
-    { label: "Beliefs", href: "/beliefs" },
-    { label: "Sermons", href: "/sermons" },
-    { label: "Leadership", href: "/leadership" },
-    { label: "How to Connect", href: "/how-to-connect" },
-];
+// NAV_ITEMS will be built dynamically based on settings
 
 function useTheme(): [string, () => void] {
     const [theme, setTheme] = React.useState<string>("system");
@@ -60,6 +55,20 @@ export default function Navbar(props: NavbarProps) {
     const churchName = settings?.churchName || "Your Church";
     const logo = settings?.logo;
     const showChurchNameInNavbar = settings?.showChurchNameInNavbar ?? false;
+    const sermonsUrl = settings?.sermonsUrl;
+
+    // Build nav items - use external link for Sermons if sermonsUrl exists
+    const navItems = [
+        { label: "Home", href: "/", external: false },
+        { label: "Beliefs", href: "/beliefs", external: false },
+        { 
+            label: "Sermons", 
+            href: sermonsUrl || "/sermons",
+            external: !!sermonsUrl
+        },
+        { label: "Leadership", href: "/leadership", external: false },
+        { label: "How to Connect", href: "/how-to-connect", external: false },
+    ];
 
     const [theme, toggleTheme] = useTheme();
     const [open, setOpen] = React.useState(false);
@@ -122,49 +131,90 @@ export default function Navbar(props: NavbarProps) {
                 </div>
 
                 <div className="hidden items-center gap-1 md:flex">
-                    {NAV_ITEMS.map(item => (
-                               <Link
-                                   key={item.href}
-                                   href={item.href}
-                                   className={cn(
-                                       "group relative rounded-xl px-5 py-3 text-lg font-semibold text-foreground",
-                                       "transition-all duration-300 ease-out",
-                                       "hover:text-primary hover:bg-gradient-to-r hover:from-primary/5 hover:to-primary/10",
-                                       "active:scale-[0.98]",
-                                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
-                                   )}
-                               >
-                                   <span className="relative z-10">{item.label}</span>
-                                   <span className="absolute inset-x-3 -bottom-1.5 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary via-secondary to-primary rounded-full transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                                   <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                        </Link>
-                    ))}
+                    {navItems.map(item => {
+                        const LinkComponent = item.external ? 'a' : Link;
+                        const linkProps = item.external 
+                            ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
+                            : { href: item.href };
+                        
+                        return (
+                            <LinkComponent
+                                key={item.href}
+                                {...linkProps}
+                                className={cn(
+                                    "group relative rounded-xl px-5 py-3 text-lg font-semibold text-foreground",
+                                    "transition-all duration-300 ease-out",
+                                    "hover:text-primary hover:bg-gradient-to-r hover:from-primary/5 hover:to-primary/10",
+                                    "active:scale-[0.98]",
+                                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
+                                )}
+                            >
+                                <span className="relative z-10">{item.label}</span>
+                                <span className="absolute inset-x-3 -bottom-1.5 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary via-secondary to-primary rounded-full transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                                <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                            </LinkComponent>
+                        );
+                    })}
 
-                    {/* Plan Your Visit Button */}
+                    {/* Plan Your Visit Button - Modern & Bold with Gold */}
                     <Link
                         href="/visit"
                         className={cn(
-                            "ml-3 group relative inline-flex items-center justify-center gap-2 overflow-hidden",
-                            "bg-gradient-to-r from-primary via-secondary to-primary",
-                            "text-white font-semibold rounded-xl px-6 py-2.5 text-base",
-                            "shadow-lg shadow-primary/20 transition-all duration-300 ease-out",
-                            "hover:scale-[1.05] hover:shadow-xl hover:shadow-primary/30",
-                            "hover:-translate-y-0.5",
+                            "ml-3 group relative inline-flex items-center justify-center gap-2.5 overflow-hidden",
+                            "bg-gradient-to-r from-primary via-[hsl(var(--gold-accent))] to-secondary",
+                            "text-white font-bold rounded-xl px-7 py-3.5 text-lg",
+                            "shadow-xl shadow-primary/30 transition-all duration-300 ease-out",
+                            "hover:scale-[1.08] hover:shadow-2xl hover:shadow-[hsl(var(--gold-accent))]/50",
+                            "hover:-translate-y-1",
                             "active:scale-[0.98]",
-                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                            "before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/20 before:to-white/0",
+                            "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                            "before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/25 before:to-white/0",
                             "before:translate-x-[-100%] before:transition-transform before:duration-700 hover:before:translate-x-[100%]"
                         )}
                     >
                         <span className="relative z-10">Plan a Visit</span>
                         <svg
-                            className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 relative z-10"
+                            className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5 relative z-10"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
                             aria-hidden="true"
                         >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </Link>
+
+                    {/* Visual Separator - Enhanced */}
+                    <div className="mx-4 h-10 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent" aria-hidden="true" />
+
+                    {/* Church Center Button - Subtle & Offset */}
+                    <Link
+                        href="https://gcchurchpa.churchcenter.com/home"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                            "group relative inline-flex items-center justify-center gap-1.5",
+                            "bg-white/60 backdrop-blur-md border border-primary/25",
+                            "text-primary font-medium rounded-lg px-3.5 py-2 text-sm",
+                            "transition-all duration-300 ease-out",
+                            "hover:bg-white/90 hover:border-primary/50 hover:text-primary",
+                            "hover:shadow-md hover:-translate-y-0.5",
+                            "active:scale-[0.98]",
+                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2",
+                            "before:absolute before:inset-0 before:rounded-lg before:bg-gradient-to-br before:from-primary/0 before:via-primary/5 before:to-primary/0",
+                            "before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100"
+                        )}
+                        title="Church Center"
+                    >
+                        <span className="relative z-10">Church Center</span>
+                        <svg
+                            className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 relative z-10 opacity-70 group-hover:opacity-100"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                     </Link>
                 </div>
@@ -262,50 +312,93 @@ export default function Navbar(props: NavbarProps) {
 
                         <div className="mt-6 divide-y divide-border/50">
                             <div className="flex flex-col gap-1 py-2">
-                                {NAV_ITEMS.map(item => (
-                                    <Link
-                                        key={item.href}
-                                        href={item.href}
-                                        className={cn(
-                                            "group relative rounded-xl px-3 py-3 text-base font-semibold text-foreground",
-                                            "transition-all duration-300 ease-out",
-                                            "hover:bg-gradient-to-r hover:from-primary/5 hover:to-primary/10 hover:text-primary",
-                                            "hover:translate-x-1",
-                                            "active:scale-[0.98]",
-                                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-                                        )}
-                                        onClick={() => setOpen(false)}
-                                    >
-                                        <span className="relative z-10">{item.label}</span>
-                                        <span className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-secondary rounded-r-full scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top" />
-                                    </Link>
-                                ))}
+                                {navItems.map(item => {
+                                    const LinkComponent = item.external ? 'a' : Link;
+                                    const linkProps = item.external 
+                                        ? { 
+                                            href: item.href, 
+                                            target: '_blank', 
+                                            rel: 'noopener noreferrer',
+                                            onClick: () => setOpen(false)
+                                          }
+                                        : { 
+                                            href: item.href,
+                                            onClick: () => setOpen(false)
+                                          };
+                                    
+                                    return (
+                                        <LinkComponent
+                                            key={item.href}
+                                            {...linkProps}
+                                            className={cn(
+                                                "group relative rounded-xl px-3 py-3 text-base font-semibold text-foreground",
+                                                "transition-all duration-300 ease-out",
+                                                "hover:bg-gradient-to-r hover:from-primary/5 hover:to-primary/10 hover:text-primary",
+                                                "hover:translate-x-1",
+                                                "active:scale-[0.98]",
+                                                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                                            )}
+                                        >
+                                            <span className="relative z-10">{item.label}</span>
+                                            <span className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-secondary rounded-r-full scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top" />
+                                        </LinkComponent>
+                                    );
+                                })}
                                 
                                 {/* Plan Your Visit Button - Mobile */}
                                 <Link
                                     href="/visit"
                                     className={cn(
-                                        "mt-3 group relative inline-flex items-center justify-center gap-2 overflow-hidden",
-                                        "bg-gradient-to-r from-primary via-secondary to-primary",
-                                        "text-white font-semibold rounded-xl px-5 py-3 text-base",
-                                        "shadow-lg shadow-primary/20 transition-all duration-300 ease-out",
-                                        "hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/30",
+                                        "mt-3 group relative inline-flex items-center justify-center gap-2.5 overflow-hidden w-full",
+                                        "bg-gradient-to-r from-primary via-[hsl(var(--gold-accent))] to-secondary",
+                                        "text-white font-bold rounded-xl px-6 py-4 text-lg",
+                                        "shadow-xl shadow-primary/30 transition-all duration-300 ease-out",
+                                        "hover:scale-[1.02] hover:shadow-2xl hover:shadow-[hsl(var(--gold-accent))]/40",
                                         "active:scale-[0.98]",
-                                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
-                                        "before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/20 before:to-white/0",
+                                        "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2",
+                                        "before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/25 before:to-white/0",
                                         "before:translate-x-[-100%] before:transition-transform before:duration-700 hover:before:translate-x-[100%]"
                                     )}
                                     onClick={() => setOpen(false)}
                                 >
                                     <span className="relative z-10">Plan a Visit</span>
                                     <svg
-                                        className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 relative z-10"
+                                        className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5 relative z-10"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
                                         aria-hidden="true"
                                     >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                    </svg>
+                                </Link>
+
+                                {/* Church Center Button - Mobile */}
+                                <Link
+                                    href="https://gcchurchpa.churchcenter.com/home"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={cn(
+                                        "mt-2 group relative inline-flex items-center justify-center gap-1.5 w-full",
+                                        "bg-white/50 backdrop-blur-sm border border-primary/20",
+                                        "text-primary font-medium rounded-lg px-4 py-2.5 text-sm",
+                                        "transition-all duration-300 ease-out",
+                                        "hover:bg-white/80 hover:border-primary/40 hover:text-primary",
+                                        "hover:shadow-sm",
+                                        "active:scale-[0.98]",
+                                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                                    )}
+                                    onClick={() => setOpen(false)}
+                                >
+                                    <span className="relative z-10">Church Center</span>
+                                    <svg
+                                        className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 relative z-10 opacity-70 group-hover:opacity-100"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                     </svg>
                                 </Link>
                             </div>

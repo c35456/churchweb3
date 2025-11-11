@@ -12,10 +12,8 @@ export default async function VisitPage() {
     const pageContent = await getPageContent("visit");
     const title = pageContent?.title || "Plan Your Visit to Grace Community Church";
 
-    // Extract location from settings
-    const location = settings?.meetingLocation || "420 Godshall Road, Souderton, PA 18964";
-    const locationLines = location.split('\n').filter(line => line.trim());
-    const address = locationLines[0] || location;
+    // Use exact address for Google Maps
+    const address = "420 Godshall Rd, Souderton PA 18964";
     
     // Google Maps embed URL
     const encodedAddress = encodeURIComponent(address);
@@ -196,26 +194,26 @@ export default async function VisitPage() {
                                     title="Grace Community Church Location"
                                 />
                             </div>
-                            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+                            <div className="flex flex-col sm:flex-row gap-5 items-center justify-center">
                                 <Link
                                     href={googleMapsLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary via-secondary to-primary text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                                    className="group relative inline-flex items-center justify-center gap-3 overflow-hidden bg-gradient-to-r from-primary via-[hsl(var(--gold-accent))] to-secondary text-white font-bold rounded-xl px-8 py-4 text-lg shadow-2xl shadow-primary/40 transition-all duration-300 hover:scale-110 hover:shadow-3xl hover:shadow-[hsl(var(--gold-accent))]/60 hover:-translate-y-1 active:scale-[0.98] before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/25 before:to-white/0 before:translate-x-[-100%] before:transition-transform before:duration-700 hover:before:translate-x-[100%]"
                                 >
-                                    <MapPin className="w-5 h-5" />
-                                    Get Directions
-                                    <ArrowRight className="w-4 h-4" />
+                                    <MapPin className="w-6 h-6 relative z-10" />
+                                    <span className="relative z-10">Get Directions</span>
+                                    <ArrowRight className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1 relative z-10" />
                                 </Link>
                                 <Link
                                     href="https://gcchurchpa.churchcenter.com"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-secondary via-primary to-secondary text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                                    className="group relative inline-flex items-center justify-center gap-3 overflow-hidden bg-gradient-to-r from-secondary via-[hsl(var(--gold-accent))] to-primary text-white font-bold rounded-xl px-8 py-4 text-lg shadow-2xl shadow-secondary/40 transition-all duration-300 hover:scale-110 hover:shadow-3xl hover:shadow-[hsl(var(--gold-accent))]/60 hover:-translate-y-1 active:scale-[0.98] before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/25 before:to-white/0 before:translate-x-[-100%] before:transition-transform before:duration-700 hover:before:translate-x-[100%]"
                                 >
-                                    <Calendar className="w-5 h-5" />
-                                    Explore Our Online Hub
-                                    <ArrowRight className="w-4 h-4" />
+                                    <Calendar className="w-6 h-6 relative z-10" />
+                                    <span className="relative z-10">Explore Our Online Hub</span>
+                                    <ArrowRight className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1 relative z-10" />
                                 </Link>
                             </div>
                         </div>
@@ -250,7 +248,7 @@ export default async function VisitPage() {
                                         </div>
                                     </div>
                                     <div className="text-lg font-semibold text-foreground">
-                                        <ContactEmailButton />
+                                        <ContactEmailButton formUrl={settings?.contactFormUrl} />
                                     </div>
                                 </div>
                             </div>

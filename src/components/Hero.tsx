@@ -200,7 +200,7 @@ export default function Hero(props: HeroProps) {
                 >
                     {displayText}
                 </p>
-                {/* Plan a Visit Button */}
+                {/* Plan a Visit Button - Amazing & Modern */}
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -213,26 +213,28 @@ export default function Hero(props: HeroProps) {
                     <Link
                         href="/visit"
                         className={cn(
-                            "group relative inline-flex items-center justify-center gap-2",
-                            "bg-gradient-to-br from-primary via-secondary to-primary",
-                            "text-white font-semibold rounded-lg px-6 py-3 text-base",
-                            "shadow-lg shadow-primary/30 transition-all duration-300",
-                            "hover:scale-105 hover:shadow-xl hover:shadow-primary/50",
-                            "hover:-translate-y-0.5",
+                            "group relative inline-flex items-center justify-center gap-3 overflow-hidden",
+                            "bg-gradient-to-r from-primary via-[hsl(var(--gold-accent))] to-secondary",
+                            "text-white font-bold rounded-2xl px-10 py-5 text-xl",
+                            "shadow-2xl shadow-primary/40 transition-all duration-300",
+                            "hover:scale-110 hover:shadow-3xl hover:shadow-[hsl(var(--gold-accent))]/60",
+                            "hover:-translate-y-1",
                             "active:scale-[0.98]",
-                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary",
-                            "will-change-transform"
+                            "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-primary",
+                            "will-change-transform",
+                            "before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/30 before:to-white/0",
+                            "before:translate-x-[-100%] before:transition-transform before:duration-700 hover:before:translate-x-[100%]"
                         )}
                     >
-                        <span>Plan a Visit</span>
+                        <span className="relative z-10">Plan a Visit</span>
                         <svg
-                            className="w-5 h-5 transition-transform group-hover:translate-x-1"
+                            className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-2 relative z-10"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
                             aria-hidden="true"
                         >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>
                     </Link>
                 </motion.div>

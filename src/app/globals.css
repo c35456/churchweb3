@@ -17,6 +17,10 @@
     --accent: 28 29% 50%;
     --accent-foreground: 0 0% 100%;
     
+    /* Professional accent color - Fallback (overridden by ColorSystem) */
+    --gold-accent: 180 45% 32%;
+    --gold-accent-foreground: 0 0% 100%;
+    
     /* Semantic Colors - Light Mode */
     --background: 0 0% 100%;
     --foreground: 207 29% 15%;
@@ -51,6 +55,10 @@
     
     --accent: 28 50% 65%;
     --accent-foreground: 0 0% 100%;
+    
+    /* Professional accent color - Dark Mode - Fallback */
+    --gold-accent: 180 40% 55%;
+    --gold-accent-foreground: 0 0% 100%;
     
     /* Semantic Colors - BRIGHT backgrounds with no dark shading */
     --background: 207 15% 85%;

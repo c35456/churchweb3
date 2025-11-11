@@ -32,11 +32,11 @@ export async function generateMetadata() {
         openGraph: {
             title: metadata.title || `${churchName} - ${tagline}`,
             description: metadata.description || tagline,
-            type: metadata.ogType || "website",
+            type: (metadata.ogType as "website" | "article" | undefined) || "website",
             images: metadata.ogImage ? [{ url: metadata.ogImage }] : undefined,
         },
         twitter: {
-            card: metadata.twitterCard || "summary_large_image",
+            card: (metadata.twitterCard as "summary" | "summary_large_image" | undefined) || "summary_large_image",
             title: metadata.title || `${churchName} - ${tagline}`,
             description: metadata.description || tagline,
             images: metadata.ogImage ? [metadata.ogImage] : undefined,

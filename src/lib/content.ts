@@ -12,19 +12,19 @@ export function readJsonFile<T>(filePath: string): T {
 }
 
 // Read markdown file with frontmatter
-export function readMarkdownFile(filePath: string) {
+export function readMarkdownFile<T = Record<string, any>>(filePath: string): T & { content: string } {
   const fullPath = path.join(contentDirectory, filePath);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents);
   
   return {
-    ...data,
+    ...(data as T),
     content,
   };
 }
 
 // Get all markdown files from a directory
-export function getAllMarkdownFiles(directory: string) {
+export function getAllMarkdownFiles<T = Record<string, any>>(directory: string): Array<T & { content: string }> {
   const fullPath = path.join(contentDirectory, directory);
   
   if (!fs.existsSync(fullPath)) {
@@ -36,7 +36,7 @@ export function getAllMarkdownFiles(directory: string) {
     .filter((file) => file.endsWith('.md'))
     .map((file) => {
       const filePath = path.join(directory, file);
-      return readMarkdownFile(filePath);
+      return readMarkdownFile<T>(filePath);
     });
 }
 

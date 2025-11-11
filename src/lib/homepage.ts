@@ -1,8 +1,14 @@
 import { readJsonFile } from './content';
 
-export async function getHomepage() {
+export interface HomepageData {
+  heroHeader: string;
+  heroText: string;
+  heroImages: string[];
+}
+
+export async function getHomepage(): Promise<HomepageData> {
   try {
-    return readJsonFile('homepage/index.json');
+    return readJsonFile<HomepageData>('homepage/index.json');
   } catch (error) {
     console.error('Error reading homepage:', error);
     // Fallback to default
@@ -13,5 +19,6 @@ export async function getHomepage() {
     };
   }
 }
+
 
 

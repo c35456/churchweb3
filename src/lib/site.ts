@@ -1,8 +1,48 @@
 import { readJsonFile } from './content';
 
-export async function getSiteSettings() {
+export interface SiteSettings {
+  churchName: string;
+  tagline: string;
+  serviceTime: string;
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  goldAccent: string;
+  logo: string;
+  showChurchNameInNavbar: boolean;
+  churchOffice: string;
+  showChurchOffice: boolean;
+  meetingLocation: string;
+  showMeetingLocation: boolean;
+  phone: string;
+  email: string;
+  social: {
+    facebook: string;
+    showFacebook: boolean;
+    instagram: string;
+    showInstagram: boolean;
+    youtube: string;
+    showYouTube: boolean;
+  };
+  metadata: {
+    title: string;
+    description: string;
+    keywords: string;
+    author?: string;
+    robots?: string;
+    ogType?: string;
+    ogImage?: string;
+    twitterCard?: string;
+  };
+  footerNavigation: Array<{ label: string; href: string }>;
+  footerResources: Array<{ label: string; href: string }>;
+  contactFormUrl: string;
+  sermonsUrl: string;
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
   try {
-    return readJsonFile('settings/site.json');
+    return readJsonFile<SiteSettings>('settings/site.json');
   } catch (error) {
     console.error('Error reading site settings:', error);
     // Fallback to default settings
@@ -34,6 +74,11 @@ export async function getSiteSettings() {
         title: 'Church Website',
         description: '',
         keywords: '',
+        author: '',
+        robots: 'index, follow',
+        ogType: 'website',
+        ogImage: '',
+        twitterCard: 'summary_large_image',
       },
       footerNavigation: [],
       footerResources: [],

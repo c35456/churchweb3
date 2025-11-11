@@ -10,31 +10,39 @@ declare global {
 
 export default function NetlifyIdentityHandler() {
   useEffect(() => {
-    // Check if we're on the admin page - if so, don't redirect
+    // Check immediately for any Identity tokens in the URL hash
+    const hash = window.location.hash;
+    const hasToken = hash.includes('invite_token=') || 
+                     hash.includes('confirmation_token=') || 
+                     hash.includes('access_token=') ||
+                     hash.includes('token=');
+    
+    if (hasToken && !window.location.pathname.startsWith('/admin')) {
+      // Redirect to admin page immediately to handle the token
+      window.location.href = '/admin/' + hash;
+      return;
+    }
+
+    // If we're already on admin page, don't load the widget here (admin page handles it)
     if (window.location.pathname.startsWith('/admin')) {
       return;
     }
 
-    // Load Netlify Identity widget
+    // Load Netlify Identity widget for other pages
     const script = document.createElement('script');
     script.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
     script.async = true;
     script.onload = () => {
       if (window.netlifyIdentity) {
         window.netlifyIdentity.on('init', (user: any) => {
-          // Check if there's an invite token in the URL
-          const hash = window.location.hash;
-          if (hash.includes('invite_token=') || hash.includes('confirmation_token=')) {
-            // Redirect to admin page to complete the invite
-            window.location.href = '/admin/';
+          // Double-check for tokens after widget loads
+          const currentHash = window.location.hash;
+          if (currentHash.includes('invite_token=') || 
+              currentHash.includes('confirmation_token=') ||
+              currentHash.includes('access_token=')) {
+            window.location.href = '/admin/' + currentHash;
           }
         });
-        
-        // Also check immediately in case the hash is already there
-        const hash = window.location.hash;
-        if (hash.includes('invite_token=') || hash.includes('confirmation_token=')) {
-          window.location.href = '/admin/';
-        }
       }
     };
     document.head.appendChild(script);

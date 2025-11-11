@@ -1,8 +1,6 @@
 import { getPageContent } from "@/lib/pages";
-import { getLeaders } from "@/lib/strapi";
+import { getLeaders } from "@/lib/leaders";
 import Image from "next/image";
-
-export const revalidate = 60;
 
 export default async function LeadershipPage() {
     const pageContent = await getPageContent("leadership");

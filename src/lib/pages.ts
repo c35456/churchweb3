@@ -1,63 +1,118 @@
-import { getPageContent as getStrapiPageContent } from "./strapi";
-import { PageContent, PageBlock } from "./pageBlocks";
+import { readMarkdownFile, getAllMarkdownFiles } from './content';
+import fs from 'fs';
+import path from 'path';
 
-export type PagesContent = {
-    [key: string]: PageContent;
+const contentDirectory = path.join(process.cwd(), 'content');
+
+export type PageContent = {
+  title: string;
+  slug: string;
+  blocks?: any[];
+  content?: string;
+  heroImage?: string;
+  beliefsContent?: any;
+  connectContent?: any;
+  visitContent?: any;
+  sermonsContent?: any;
 };
 
-export async function getPageContent(pageSlug: string): Promise<(PageContent & { beliefsContent?: any; connectContent?: any; visitContent?: any; sermonsContent?: any }) | null> {
-    try {
-        const content = await getStrapiPageContent(pageSlug);
-        
-        if (!content) {
-            console.warn(`No content found for page "${pageSlug}"`);
-            return null;
-        }
-        
-        // Return content even if blocks are empty - pages might have only beliefsContent/connectContent/visitContent/sermonsContent
-        return {
-            title: content.title || "",
-            blocks: content.blocks || [],
-            beliefsContent: content.beliefsContent || null,
-            connectContent: content.connectContent || null,
-            visitContent: content.visitContent || null,
-            sermonsContent: content.sermonsContent || null,
-        };
-    } catch (error) {
-        console.error(`Error fetching page content for "${pageSlug}":`, error);
-        return null;
+export type PagesContent = {
+  [slug: string]: PageContent;
+};
+
+export async function getPageContent(pageSlug: string): Promise<PageContent | null> {
+  try {
+    // Try to find the markdown file
+    const pagesPath = path.join(contentDirectory, 'pages');
+    const files = fs.readdirSync(pagesPath);
+    const file = files.find((f) => {
+      if (f.endsWith('.md')) {
+        const fileData = readMarkdownFile(`pages/${f}`);
+        return fileData.slug === pageSlug;
+      }
+      return false;
+    });
+
+    if (file) {
+      const pageData = readMarkdownFile(`pages/${file}`);
+      
+      // Convert markdown content to HTML blocks if needed
+      let blocks = pageData.blocks || [];
+      if (pageData.content && blocks.length === 0) {
+        blocks = [
+          {
+            type: 'text',
+            id: 'content',
+            content: pageData.content,
+          },
+        ];
+      }
+
+      return {
+        title: pageData.title || pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1).replace(/-/g, ' '),
+        slug: pageData.slug || pageSlug,
+        blocks,
+        heroImage: '',
+        beliefsContent: null,
+        connectContent: null,
+        visitContent: null,
+        sermonsContent: null,
+      };
     }
+
+    // Fallback if file not found
+    return {
+      title: pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1).replace(/-/g, ' '),
+      slug: pageSlug,
+      blocks: [],
+    };
+  } catch (error) {
+    console.error(`Error reading page ${pageSlug}:`, error);
+    return {
+      title: pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1).replace(/-/g, ' '),
+      slug: pageSlug,
+      blocks: [],
+    };
+  }
 }
 
 export async function getAllPagesContent(): Promise<PagesContent> {
-    const pageFiles = [
-        "about",
-        "visit",
-        "beliefs",
-        "sermons",
-        "leadership",
-        "how-to-connect",
-        "contact",
-        "events",
-        "give",
-        "ministries",
-        "groups",
-        "privacy",
-    ];
+  try {
+    const pages = getAllMarkdownFiles('pages');
+    const result: PagesContent = {};
 
-    const pages: PagesContent = {};
-    for (const slug of pageFiles) {
-        try {
-            const content = await getPageContent(slug);
-            if (content) {
-                pages[slug] = content;
-            }
-        } catch {
-            // Skip missing pages
-        }
-    }
+    pages.forEach((page) => {
+      const slug = page.slug || 'unknown';
+      let blocks = page.blocks || [];
+      
+      if (page.content && blocks.length === 0) {
+        blocks = [
+          {
+            type: 'text',
+            id: 'content',
+            content: page.content,
+          },
+        ];
+      }
 
-    return pages;
+      result[slug] = {
+        title: page.title || slug,
+        slug,
+        blocks,
+        heroImage: '',
+        beliefsContent: null,
+        connectContent: null,
+        visitContent: null,
+        sermonsContent: null,
+      };
+    });
+
+    return result;
+  } catch (error) {
+    console.error('Error reading all pages:', error);
+    return {};
+  }
 }
 
 export const revalidate = 60;
+

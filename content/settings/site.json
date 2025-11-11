@@ -1,0 +1,51 @@
+{
+  "churchName": "Grace Community Church",
+  "tagline": "Making and Maturing Disciples of Jesus Christ",
+  "serviceTime": "Sunday 10:00 AM",
+  "heroText": "Welcome\nWhether you're a believer seeking a gospel-centered church or exploring faith, we're glad you're here.",
+  "primaryColor": "#455560",
+  "secondaryColor": "#5D87A1",
+  "accentColor": "#A17D5D",
+  "goldAccent": "#D4AF37",
+  "logo": "/uploads/1761870400172-grace-community-church.svg",
+  "showChurchNameInNavbar": false,
+  "churchOffice": "144 Allentown Rd, Souderton, PA 18964",
+  "showChurchOffice": true,
+  "meetingLocation": "Dock Mennonite Academy\n144 Allentown Rd, Souderton, PA 18964",
+  "showMeetingLocation": true,
+  "phone": "215-799-2212",
+  "email": "",
+  "social": {
+    "facebook": "https://facebook.com/gracecommunity",
+    "showFacebook": true,
+    "instagram": "https://instagram.com/gracecommunity",
+    "showInstagram": true,
+    "youtube": "https://youtube.com/gracecommunity",
+    "showYouTube": true
+  },
+  "metadata": {
+    "title": "Grace Community Church - Making and Maturing Disciples of Jesus Christ",
+    "description": "Join us at Grace Community Church for worship, fellowship, and growth in faith.",
+    "keywords": "church, christian, faith, worship, community",
+    "ogImage": "",
+    "ogType": "website",
+    "twitterCard": "summary_large_image",
+    "author": "Grace Community Church",
+    "robots": "index, follow"
+  },
+  "footerNavigation": [
+    { "label": "Home", "href": "/" },
+    { "label": "Beliefs", "href": "/beliefs" },
+    { "label": "Leadership", "href": "/leadership" },
+    { "label": "How to Connect", "href": "/how-to-connect" },
+    { "label": "Plan a Visit", "href": "/visit" }
+  ],
+  "footerResources": [
+    { "label": "Give", "href": "https://gcchurchpa.churchcenter.com/giving" },
+    { "label": "Calendar", "href": "https://gcchurchpa.churchcenter.com/calendar?view=list" },
+    { "label": "Church Center", "href": "https://gcchurchpa.churchcenter.com/home" }
+  ],
+  "contactFormUrl": "https://gcchurchpa.churchcenter.com/people/forms/1092103",
+  "sermonsUrl": "https://gcchurchpa.churchcenter.com/channels/5927"
+}
+

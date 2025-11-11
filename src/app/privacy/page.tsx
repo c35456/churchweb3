@@ -25,7 +25,7 @@ export default async function PrivacyPage() {
                                 {settings.churchName} ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
                             </p>
                             <p>
-                                This website is built using Strapi CMS and Next.js. We are committed to maintaining the privacy and security of any information you provide to us.
+                                This website is built using Next.js. We are committed to maintaining the privacy and security of any information you provide to us.
                             </p>
                         </section>
 
@@ -54,7 +54,7 @@ export default async function PrivacyPage() {
                         <section>
                             <h2 className="font-cinzel text-2xl font-bold text-primary mb-4">Data Storage and Security</h2>
                             <p className="mb-4">
-                                Your information is stored securely using Strapi CMS, which employs industry-standard security measures to protect against unauthorized access, alteration, disclosure, or destruction of your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
+                                We employ industry-standard security measures to protect against unauthorized access, alteration, disclosure, or destruction of your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
                             </p>
                         </section>
 

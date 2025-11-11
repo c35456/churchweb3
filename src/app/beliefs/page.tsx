@@ -8,35 +8,10 @@ export default async function BeliefsPage() {
     const settings = await getSiteSettings();
     const pageContent = await getPageContent("beliefs");
     
-    // Check if pageContent exists and has beliefsContent
-    if (!pageContent) {
-        return (
-            <div className="mx-auto max-w-6xl px-3 py-3 sm:px-4 lg:px-6">
-                <div className="rounded-2xl border-2 border-destructive/50 bg-destructive/10 p-6 sm:p-8 lg:p-10">
-                    <h1 className="text-2xl font-bold text-destructive mb-4">Content Not Available</h1>
-                    <p className="text-muted-foreground">
-                        The beliefs page content could not be loaded from Strapi. Please ensure:
-                    </p>
-                    <ul className="list-disc list-inside mt-4 space-y-2 text-muted-foreground">
-                        <li>Strapi is running at http://localhost:1337</li>
-                        <li>API permissions are configured (Settings → Users & Permissions → Roles → Public)</li>
-                        <li>The beliefs page exists and is published in Strapi</li>
-                    </ul>
-                </div>
-            </div>
-        );
-    }
     
-    const title = pageContent.title || "Our Beliefs";
-    const blocks = pageContent.blocks || [];
-    const beliefsContent = pageContent.beliefsContent || settings?.beliefs;
-    
-    // Debug logging
-    console.log('[BeliefsPage] Blocks received:', {
-      blockCount: blocks.length,
-      blockIds: blocks.map((b: any) => b.id),
-      hasStatementOfFaith: blocks.some((b: any) => b.id === 'statement-of-faith'),
-    });
+    const title = pageContent?.title || "Our Beliefs";
+    const blocks = pageContent?.blocks || [];
+    const beliefsContent = pageContent?.beliefsContent;
 
     return (
         <div className="mx-auto max-w-6xl px-3 py-3 sm:px-4 lg:px-6 pt-24 sm:pt-28">

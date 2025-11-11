@@ -1,0 +1,116 @@
+backend:
+  name: git-gateway
+  branch: main # Branch to update (optional; defaults to master)
+
+media_folder: public/uploads # Media files will be stored in the repo under public/uploads
+public_folder: /uploads # The src attribute for uploaded media will begin with /uploads
+
+collections:
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "Site Settings"
+        name: "site"
+        file: "content/settings/site.json"
+        fields:
+          - { label: "Church Name", name: "churchName", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Service Time", name: "serviceTime", widget: "string" }
+          - { label: "Hero Text", name: "heroText", widget: "text" }
+          - { label: "Primary Color", name: "primaryColor", widget: "color" }
+          - { label: "Secondary Color", name: "secondaryColor", widget: "color" }
+          - { label: "Accent Color", name: "accentColor", widget: "color" }
+          - { label: "Gold Accent", name: "goldAccent", widget: "color" }
+          - { label: "Logo", name: "logo", widget: "image", required: false }
+          - { label: "Show Church Name in Navbar", name: "showChurchNameInNavbar", widget: "boolean", default: false }
+          - { label: "Church Office", name: "churchOffice", widget: "string" }
+          - { label: "Show Church Office", name: "showChurchOffice", widget: "boolean", default: true }
+          - { label: "Meeting Location", name: "meetingLocation", widget: "text" }
+          - { label: "Show Meeting Location", name: "showMeetingLocation", widget: "boolean", default: true }
+          - { label: "Phone", name: "phone", widget: "string" }
+          - { label: "Email", name: "email", widget: "string", required: false }
+          - label: "Social Media"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+              - { label: "Show Facebook", name: "showFacebook", widget: "boolean", default: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+              - { label: "Show Instagram", name: "showInstagram", widget: "boolean", default: false }
+              - { label: "YouTube URL", name: "youtube", widget: "string", required: false }
+              - { label: "Show YouTube", name: "showYouTube", widget: "boolean", default: false }
+          - label: "Metadata"
+            name: "metadata"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Keywords", name: "keywords", widget: "string", required: false }
+          - label: "Footer Navigation"
+            name: "footerNavigation"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "href", widget: "string" }
+          - label: "Footer Resources"
+            name: "footerResources"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "href", widget: "string" }
+          - { label: "Contact Form URL", name: "contactFormUrl", widget: "string", required: false }
+          - { label: "Sermons URL", name: "sermonsUrl", widget: "string", required: false }
+
+  - name: "homepage"
+    label: "Homepage"
+    files:
+      - label: "Homepage"
+        name: "homepage"
+        file: "content/homepage/index.json"
+        fields:
+          - { label: "Hero Header", name: "heroHeader", widget: "string" }
+          - { label: "Hero Text", name: "heroText", widget: "text" }
+          - label: "Hero Images"
+            name: "heroImages"
+            widget: "list"
+            field: { label: "Image", name: "image", widget: "image" }
+            required: false
+
+  - name: "pages"
+    label: "Pages"
+    folder: "content/pages"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string", pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Slug must contain only lowercase letters, numbers, and dashes'] }
+      - label: "Content Blocks"
+        name: "blocks"
+        widget: "list"
+        fields:
+          - { label: "Type", name: "type", widget: "select", options: ["text", "image", "list", "service-time", "contact-info", "map", "leader-profile"] }
+          - { label: "ID", name: "id", widget: "string" }
+          - { label: "Title", name: "title", widget: "string", required: false }
+          - { label: "Content", name: "content", widget: "markdown", required: false }
+          - { label: "Image URL", name: "url", widget: "image", required: false }
+          - { label: "Image Alt", name: "alt", widget: "string", required: false }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+          - label: "List Items"
+            name: "items"
+            widget: "list"
+            field: { label: "Item", name: "item", widget: "string" }
+            required: false
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+
+  - name: "leaders"
+    label: "Leaders"
+    folder: "content/leaders"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string", pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Slug must contain only lowercase letters, numbers, and dashes'] }
+      - { label: "Role", name: "role", widget: "string" }
+      - { label: "Photo", name: "photo", widget: "image", required: false }
+      - { label: "Bio", name: "bio", widget: "markdown" }
+

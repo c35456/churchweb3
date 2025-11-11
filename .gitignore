@@ -40,19 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Strapi
-strapi/.tmp/
-strapi/build/
-strapi/dist/
-strapi/.cache/
-strapi/exports/
-strapi/.strapi-updater.json
-
-# Database
+# Database (if needed in future)
 *.db
 *.sqlite
 *.sqlite3
-strapi/.tmp/data.db*
 
 # IDE
 .idea/

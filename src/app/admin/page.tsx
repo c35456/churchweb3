@@ -44,11 +44,23 @@ export default function AdminPage() {
     loadScript('https://identity.netlify.com/v1/netlify-identity-widget.js', () => {
       console.log('Netlify Identity loaded');
       if (window.netlifyIdentity) {
+        // Initialize Identity
+        window.netlifyIdentity.init();
+        
         window.netlifyIdentity.on('init', (user: any) => {
           console.log('Netlify Identity initialized', user);
-          if (!user) {
+          // If there's an invite/confirmation token in the URL, handle it
+          const hash = window.location.hash;
+          if (hash.includes('invite_token=') || hash.includes('confirmation_token=')) {
+            // The widget will handle the token automatically
+            // After successful confirmation, redirect will happen
             window.netlifyIdentity.on('login', () => {
-              document.location.href = '/admin/';
+              window.location.href = '/admin/';
+            });
+          } else if (!user) {
+            // Show login modal if no user
+            window.netlifyIdentity.on('login', () => {
+              window.location.href = '/admin/';
             });
           }
         });

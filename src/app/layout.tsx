@@ -3,6 +3,7 @@ import { getSiteSettings } from "@/lib/site";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ColorSystem from "@/components/ColorSystem";
+import NetlifyIdentityHandler from "@/components/NetlifyIdentityHandler";
 import "./globals.css";
 
 const inter = Inter({
@@ -54,6 +55,7 @@ export default async function RootLayout({
     return (
         <html lang="en" className="dark">
             <body className={`${inter.variable} ${cinzel.variable} font-sans antialiased bg-gradient-to-br from-background via-primary/3 via-accent/2 via-secondary/2 to-background min-h-screen relative overflow-x-hidden`}>
+                <NetlifyIdentityHandler />
                 <div className="relative z-10">
                 <ColorSystem primary={settings.primaryColor} secondary={settings.secondaryColor} accent={settings.accentColor} />
                 <Navbar settings={{ churchName: settings.churchName, logo: settings.logo, showChurchNameInNavbar: settings.showChurchNameInNavbar }} />

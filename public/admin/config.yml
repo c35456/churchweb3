@@ -1,8 +1,8 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: c35456/churchweb3
   branch: main
-
-local_backend: true
+  auth_type: pkce
 
 media_folder: public/uploads # Media files will be stored in the repo under public/uploads
 public_folder: /uploads # The src attribute for uploaded media will begin with /uploads

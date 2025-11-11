@@ -1,290 +1,274 @@
 import { getSiteSettings } from "@/lib/site";
 import { getPageContent } from "@/lib/pages";
-import PageBlocks from "@/components/PageBlocks";
 import Image from "next/image";
-import { Clock, MapPin, Heart, Users, Baby, Phone, Mail, ArrowRight, Sparkles, Calendar } from "lucide-react";
+import { Clock, MapPin, Heart, Users, BookOpen, Coffee, ArrowRight, Calendar } from "lucide-react";
 import Link from "next/link";
+import ContactEmailButton from "@/components/ContactEmailButton";
 
 export const revalidate = 60;
 
 export default async function VisitPage() {
     const settings = await getSiteSettings();
     const pageContent = await getPageContent("visit");
-    const title = pageContent?.title || "Plan Your Visit";
-    const blocks = pageContent?.blocks || [];
-    const visitContent = pageContent?.visitContent || settings?.visit;
-
-    // Find specific blocks
-    const imageBlock = blocks.find(block => block.type === "image");
-    const serviceTimeBlock = blocks.find(block => block.type === "service-time");
-    const otherBlocks = blocks.filter(block => block.type !== "image" && block.type !== "service-time");
+    const title = pageContent?.title || "Plan Your Visit to Grace Community Church";
 
     // Extract location from settings
-    const location = settings?.meetingLocation || "";
+    const location = settings?.meetingLocation || "420 Godshall Road, Souderton, PA 18964";
     const locationLines = location.split('\n').filter(line => line.trim());
+    const address = locationLines[0] || location;
+    
+    // Google Maps embed URL
+    const encodedAddress = encodeURIComponent(address);
+    const mapEmbedUrl = `https://www.google.com/maps?q=${encodedAddress}&output=embed`;
+    const googleMapsLink = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
 
     return (
-        <div className="w-full">
-            {/* Hero Image Section */}
-            {(visitContent?.photo || (imageBlock && imageBlock.url)) ? (
-                <div className="relative w-full h-[50vh] min-h-[400px] max-h-[600px] overflow-hidden">
-                    <Image
-                        src={visitContent?.photo || imageBlock.url}
-                        alt={imageBlock?.alt || "Church gathering"}
-                        fill
-                        priority
-                        className="object-cover"
-                        unoptimized={(visitContent?.photo || imageBlock.url)?.startsWith('/uploads/')}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/50 to-background/80 dark:from-background/85 dark:via-background/60 dark:to-background/90" />
-                    {imageBlock?.caption && (
-                        <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background/95 to-transparent p-6 text-foreground text-base font-semibold z-10">
-                            {imageBlock.caption}
-                        </figcaption>
-                    )}
-                </div>
-            ) : (
-                <div className="relative w-full h-[40vh] min-h-[300px] max-h-[450px] overflow-hidden bg-gradient-to-br from-primary/10 via-accent/5 via-secondary/5 to-primary/10">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(120,119,198,0.1),transparent_50%)]"></div>
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(120,119,198,0.1),transparent_50%)]"></div>
-                </div>
-            )}
-
-            {/* Title and Intro Section */}
-            <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center justify-center gap-4 mb-8">
-                        <div className="relative">
-                            <div className="absolute inset-0 bg-gradient-to-br from-primary via-accent/50 to-secondary rounded-full blur-xl opacity-50"></div>
-                            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-primary via-accent/60 to-secondary flex items-center justify-center transform rotate-[-3deg] shadow-2xl">
-                                <Calendar className="w-10 h-10 sm:w-12 sm:h-12 text-white" strokeWidth={2} />
-                            </div>
-                        </div>
-                        <h1 className="font-cinzel text-4xl font-bold bg-gradient-to-r from-primary via-accent via-secondary to-primary bg-clip-text text-transparent sm:text-5xl lg:text-6xl drop-shadow-sm">
+        <div className="w-full pt-24 sm:pt-28">
+            <div className="mx-auto max-w-6xl px-3 py-3 sm:px-4 lg:px-6">
+                <div className="rounded-2xl border-2 border-primary/70 bg-gradient-to-br from-card via-secondary/8 via-accent/5 to-primary/5 p-6 sm:p-8 lg:p-10">
+                    {/* Header */}
+                    <div className="text-center mb-12">
+                        <h1 className="font-cinzel text-4xl font-bold mb-6 bg-gradient-to-r from-primary via-accent via-secondary to-primary bg-clip-text text-transparent sm:text-5xl lg:text-6xl">
                             {title}
                         </h1>
+                        <p className="text-lg sm:text-xl text-foreground leading-relaxed max-w-3xl mx-auto">
+                            We're thrilled you're considering joining us! At Grace Community Church, we're a welcoming family of believers passionate about growing closer to Jesus together. Whether you're new to faith, exploring church for the first time, or looking for a spiritual home, you'll find a warm, relaxed atmosphere where everyone belongs. We can't wait to meet you!
+                        </p>
                     </div>
-                    
-                    <p className="text-xl sm:text-2xl text-foreground leading-relaxed mb-16 max-w-3xl mx-auto font-medium">
-                        {visitContent?.whatToExpect?.intro || "We're so glad you're considering visiting us! Here's everything you need to know to plan your visit."}
-                    </p>
 
-                        {/* Essential Information - Dynamic Layout */}
-                        <div className="space-y-10 mb-16 max-w-6xl mx-auto">
-                            {/* Primary Info Row - Time & Location */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                                {/* Service Time - Larger Card */}
-                                {(serviceTimeBlock?.times && serviceTimeBlock.times.length > 0) && (
-                                    <div className="group relative bg-gradient-to-br from-card via-primary/12 to-secondary/10 rounded-2xl border-2 border-primary/50 p-8 hover:border-primary/80 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300">
-                                        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                        <div className="relative">
-                                            <div className="flex items-center gap-4 mb-5">
-                                                <div className="relative flex-shrink-0">
-                                                    <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full blur-lg opacity-40 group-hover:opacity-60 transition-opacity"></div>
-                                                    <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                                                        <Clock className="w-7 h-7 text-white" strokeWidth={2.5} />
-                                                    </div>
-                                                </div>
-                                                <h3 className="text-lg font-bold text-primary font-cinzel">Service Time</h3>
-                                            </div>
-                                            <div className="space-y-2">
-                                                {serviceTimeBlock.times.map((time: string, index: number) => (
-                                                    <p key={index} className="text-xl font-bold text-foreground">{time}</p>
-                                                ))}
-                                            </div>
+                    {/* Service Details */}
+                    <div className="mb-12">
+                        <h2 className="text-3xl font-bold text-primary mb-6 font-cinzel text-center">Service Details</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            {/* Service Time */}
+                            <div className="group relative bg-gradient-to-br from-card via-primary/12 to-secondary/10 rounded-2xl border-2 border-primary/50 p-8 hover:border-primary/80 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300">
+                                <div className="flex items-center gap-4 mb-4">
+                                    <div className="relative flex-shrink-0">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full blur-lg opacity-40"></div>
+                                        <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-xl">
+                                            <Clock className="w-7 h-7 text-white" strokeWidth={2.5} />
                                         </div>
                                     </div>
-                                )}
-
-                                {/* Location - Larger Card */}
-                                {location && (
-                                    <div className="group relative bg-gradient-to-br from-card via-secondary/12 to-primary/10 rounded-2xl border-2 border-primary/50 p-8 hover:border-primary/80 hover:shadow-xl hover:shadow-secondary/20 hover:-translate-y-1 transition-all duration-300">
-                                        <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 via-transparent to-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                        <div className="relative">
-                                            <div className="flex items-center gap-4 mb-5">
-                                                <div className="relative flex-shrink-0">
-                                                    <div className="absolute inset-0 bg-gradient-to-br from-secondary to-primary rounded-full blur-lg opacity-40 group-hover:opacity-60 transition-opacity"></div>
-                                                    <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                                                        <MapPin className="w-7 h-7 text-white" strokeWidth={2.5} />
-                                                    </div>
-                                                </div>
-                                                <h3 className="text-lg font-bold text-primary font-cinzel">Location</h3>
-                                            </div>
-                                            <div className="space-y-2">
-                                                {locationLines.map((line, index) => (
-                                                    <p key={index} className="text-base font-semibold text-foreground leading-relaxed">{line}</p>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
+                                    <h3 className="text-xl font-bold text-primary font-cinzel">Sunday Worship Service</h3>
+                                </div>
+                                <p className="text-xl font-bold text-foreground mb-2">Begins at 10:00 AM</p>
+                                <p className="text-base text-muted-foreground">
+                                    Our service is the heart of our community—a time to worship God through singing, prayer, and Bible teaching. After the service, stick around in "The Hub" for soft pretzels, snacks, and coffee. It's the perfect chance to connect with others!
+                                </p>
                             </div>
 
-                            {/* Quick Info Bar - Combined Simple Info */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6 p-6 lg:p-8 bg-gradient-to-br from-card via-accent/8 via-primary/5 to-secondary/5 rounded-2xl border-2 border-primary/40">
-                                <div className="flex items-center gap-3">
+                            {/* Location */}
+                            <div className="group relative bg-gradient-to-br from-card via-secondary/12 to-primary/10 rounded-2xl border-2 border-primary/50 p-8 hover:border-primary/80 hover:shadow-xl hover:shadow-secondary/20 transition-all duration-300">
+                                <div className="flex items-center gap-4 mb-4">
                                     <div className="relative flex-shrink-0">
-                                        <div className="absolute inset-0 bg-gradient-to-br from-accent to-primary rounded-full blur opacity-30"></div>
-                                        <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center shadow-md">
-                                            <Heart className="w-6 h-6 text-white" strokeWidth={2.5} />
+                                        <div className="absolute inset-0 bg-gradient-to-br from-secondary to-primary rounded-full blur-lg opacity-40"></div>
+                                        <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center shadow-xl">
+                                            <MapPin className="w-7 h-7 text-white" strokeWidth={2.5} />
                                         </div>
                                     </div>
-                                    <div>
-                                        <p className="text-xs font-bold text-primary uppercase tracking-wide mb-1">What to Wear</p>
-                                        <p className="text-sm font-semibold text-foreground leading-relaxed">{visitContent?.quickInfo?.whatToWear || "Come as you are"}</p>
-                                    </div>
+                                    <h3 className="text-xl font-bold text-primary font-cinzel">Location</h3>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="relative flex-shrink-0">
-                                        <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full blur opacity-30"></div>
-                                        <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-md">
-                                            <Users className="w-6 h-6 text-white" strokeWidth={2.5} />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <p className="text-xs font-bold text-primary uppercase tracking-wide mb-1">Kids Welcome</p>
-                                        <p className="text-sm font-semibold text-foreground leading-relaxed">{visitContent?.quickInfo?.kidsWelcome || "Children's Ministry Available"}</p>
-                                    </div>
-                                </div>
+                                <p className="text-lg font-semibold text-foreground mb-2">Dock Mennonite Academy, EC-8 Campus</p>
+                                <p className="text-base text-foreground leading-relaxed">
+                                    420 Godshall Road<br />
+                                    Souderton, PA 18964
+                                </p>
                             </div>
                         </div>
-                </div>
+                    </div>
 
-                {/* Main Content - Balanced Layout */}
-                <div className="max-w-6xl mx-auto mb-16">
-                    {/* Sunday Worship Section */}
-                    {visitContent?.whatToExpect?.sundayWorship && (
-                        <div className="mb-12">
-                            <div className="group relative bg-gradient-to-br from-card via-primary/12 via-accent/6 to-secondary/8 rounded-2xl border-2 border-primary/50 p-8 lg:p-10 shadow-xl hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-2xl"></div>
-                                <div className="relative">
-                                    <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-1 h-10 bg-gradient-to-b from-primary via-accent to-secondary rounded-full"></div>
-                                        <h2 className="text-2xl lg:text-3xl font-bold text-primary font-cinzel">
-                                            {visitContent.whatToExpect.sundayWorship.title}
-                                        </h2>
+                    {/* What to Expect */}
+                    <div className="mb-12">
+                        <h2 className="text-3xl font-bold text-primary mb-6 font-cinzel text-center">What to Expect</h2>
+                        <p className="text-lg text-foreground mb-8 text-center max-w-3xl mx-auto">
+                            No matter who you are or where you're from, expect a genuine welcome the moment you walk through our doors!
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {/* Casual & Comfortable */}
+                            <div className="group relative bg-gradient-to-br from-card via-primary/8 via-accent/4 to-secondary/6 rounded-xl border border-primary/30 p-6 hover:border-primary/60 hover:shadow-lg transition-all duration-300">
+                                <div className="flex items-start gap-4">
+                                    <div className="relative flex-shrink-0 mt-1">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-primary via-accent to-secondary rounded-full blur opacity-40"></div>
+                                        <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-primary via-accent to-secondary flex items-center justify-center shadow-md">
+                                            <Heart className="w-5 h-5 text-white" strokeWidth={2.5} />
+                                        </div>
                                     </div>
-                                    <div className="prose prose-lg max-w-none text-foreground">
-                                        <p className="leading-relaxed text-base lg:text-lg font-medium">{visitContent.whatToExpect.sundayWorship.description}</p>
+                                    <div className="flex-1">
+                                        <h3 className="text-xl font-bold text-primary mb-2 font-cinzel">Come As You Are</h3>
+                                        <p className="text-foreground leading-relaxed">
+                                            Dress however you feel comfortable—whether that's casual jeans and sneakers or your Sunday best. We welcome everyone just as they are, focusing on hearts rather than appearances.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    )}
 
-                    {/* Two Column Layout for Balance */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-                        {/* Left Column - What to Expect */}
-                        {visitContent?.whatToExpect?.atGathering && (
-                            <div className="group relative bg-gradient-to-br from-card via-secondary/12 via-accent/6 to-primary/8 rounded-2xl border-2 border-primary/50 p-8 lg:p-10 shadow-xl hover:shadow-2xl hover:shadow-secondary/10 transition-all duration-300">
-                                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-secondary/10 to-transparent rounded-full blur-2xl"></div>
-                                <div className="relative">
-                                    <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-1 h-10 bg-gradient-to-b from-secondary via-accent to-primary rounded-full"></div>
-                                        <h2 className="text-2xl lg:text-3xl font-bold text-primary font-cinzel">
-                                            {visitContent.whatToExpect.atGathering.title}
-                                        </h2>
-                                    </div>
-                                    <p className="text-lg lg:text-xl text-foreground mb-6 font-medium leading-relaxed">
-                                        {visitContent.whatToExpect.atGathering.intro}
-                                    </p>
-                                    
-                                    {visitContent.whatToExpect.atGathering.points && (
-                                        <div className="space-y-4">
-                                            {visitContent.whatToExpect.atGathering.points.map((point: string, index: number) => (
-                                                <div key={index} className="group/item flex items-start gap-4 p-5 bg-gradient-to-br from-card via-primary/8 via-accent/4 to-secondary/6 rounded-xl border border-primary/30 hover:border-primary/60 hover:shadow-lg transition-all duration-300">
-                                                    <div className="flex-shrink-0 relative mt-0.5">
-                                                        <div className="absolute inset-0 bg-gradient-to-br from-primary via-accent to-secondary rounded-full blur opacity-40 group-hover/item:opacity-60 transition-opacity"></div>
-                                                        <div className="relative w-9 h-9 rounded-full bg-gradient-to-br from-primary via-accent to-secondary flex items-center justify-center shadow-md">
-                                                            <Sparkles className="w-4 h-4 text-white" strokeWidth={2.5} />
-                                                        </div>
-                                                    </div>
-                                                    <p className="text-foreground leading-relaxed text-base font-medium flex-1">{point}</p>
-                                                </div>
-                                            ))}
+                            {/* Christ-Centered Worship */}
+                            <div className="group relative bg-gradient-to-br from-card via-secondary/8 via-accent/4 to-primary/6 rounded-xl border border-primary/30 p-6 hover:border-primary/60 hover:shadow-lg transition-all duration-300">
+                                <div className="flex items-start gap-4">
+                                    <div className="relative flex-shrink-0 mt-1">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-secondary via-accent to-primary rounded-full blur opacity-40"></div>
+                                        <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-secondary via-accent to-primary flex items-center justify-center shadow-md">
+                                            <Coffee className="w-5 h-5 text-white" strokeWidth={2.5} />
                                         </div>
-                                    )}
+                                    </div>
+                                    <div className="flex-1">
+                                        <h3 className="text-xl font-bold text-primary mb-2 font-cinzel">Christ-Centered Worship</h3>
+                                        <p className="text-foreground leading-relaxed">
+                                            A joyful blend of contemporary songs and timeless hymns, all pointing to Jesus—whether written 300 years ago or last month.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        )}
 
-                        {/* Right Column - Contact Information */}
-                        <div className="group relative bg-gradient-to-br from-card via-primary/12 via-accent/6 to-secondary/8 rounded-2xl border-2 border-primary/50 p-8 lg:p-10 shadow-xl hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300">
-                            <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl"></div>
-                            <div className="relative">
-                                <div className="flex items-center gap-3 mb-6">
-                                    <div className="w-1 h-10 bg-gradient-to-b from-accent via-primary to-secondary rounded-full"></div>
-                                    <h2 className="text-2xl lg:text-3xl font-bold text-primary font-cinzel">Questions? Get in Touch</h2>
-                                </div>
-                                <div className="space-y-4">
-                                    {(settings?.phone || settings?.email) && (
-                                        <div className="space-y-3">
-                                            {settings.phone && (
-                                                <Link 
-                                                    href={`tel:${settings.phone}`}
-                                                    className="group/link flex items-center gap-4 p-5 bg-gradient-to-br from-card via-primary/10 via-accent/5 to-secondary/6 rounded-xl border border-primary/30 hover:border-primary/60 hover:shadow-lg transition-all duration-300"
-                                                >
-                                                    <div className="relative flex-shrink-0">
-                                                        <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full blur opacity-40 group-hover/link:opacity-60 transition-opacity"></div>
-                                                        <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-md">
-                                                            <Phone className="w-6 h-6 text-white" strokeWidth={2.5} />
-                                                        </div>
-                                                    </div>
-                                                    <div className="flex-1">
-                                                        <div className="text-xs font-bold text-primary uppercase tracking-wider mb-1">Phone</div>
-                                                        <div className="text-lg font-bold text-foreground group-hover/link:text-primary transition-colors">
-                                                            {settings.phone}
-                                                        </div>
-                                                    </div>
-                                                    <ArrowRight className="w-5 h-5 text-primary opacity-0 group-hover/link:opacity-100 group-hover/link:translate-x-1 transition-all" />
-                                                </Link>
-                                            )}
-                                            
-                                            {settings.email && (
-                                                <Link 
-                                                    href={`mailto:${settings.email}`}
-                                                    className="group/link flex items-center gap-4 p-5 bg-gradient-to-br from-card via-secondary/10 via-accent/5 to-primary/6 rounded-xl border border-primary/30 hover:border-primary/60 hover:shadow-lg transition-all duration-300"
-                                                >
-                                                    <div className="relative flex-shrink-0">
-                                                        <div className="absolute inset-0 bg-gradient-to-br from-secondary to-primary rounded-full blur opacity-40 group-hover/link:opacity-60 transition-opacity"></div>
-                                                        <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center shadow-md">
-                                                            <Mail className="w-6 h-6 text-white" strokeWidth={2.5} />
-                                                        </div>
-                                                    </div>
-                                                    <div className="flex-1">
-                                                        <div className="text-xs font-bold text-primary uppercase tracking-wider mb-1">Email</div>
-                                                        <div className="text-lg font-bold text-foreground group-hover/link:text-primary transition-colors break-all">
-                                                            {settings.email}
-                                                        </div>
-                                                    </div>
-                                                    <ArrowRight className="w-5 h-5 text-primary opacity-0 group-hover/link:opacity-100 group-hover/link:translate-x-1 transition-all" />
-                                                </Link>
-                                            )}
+                            {/* Family-Friendly Structure */}
+                            <div className="group relative bg-gradient-to-br from-card via-primary/8 via-accent/4 to-secondary/6 rounded-xl border border-primary/30 p-6 hover:border-primary/60 hover:shadow-lg transition-all duration-300">
+                                <div className="flex items-start gap-4">
+                                    <div className="relative flex-shrink-0 mt-1">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-primary via-accent to-secondary rounded-full blur opacity-40"></div>
+                                        <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-primary via-accent to-secondary flex items-center justify-center shadow-md">
+                                            <Users className="w-5 h-5 text-white" strokeWidth={2.5} />
                                         </div>
-                                    )}
-                                    
-                                    <div className="pt-5 mt-5 border-t-2 border-primary/30">
-                                        <p className="text-foreground text-base leading-relaxed font-medium">
-                                            {visitContent?.contactMessage || "We'd love to answer any questions you have before your visit. Feel free to reach out—we're here to help!"}
+                                    </div>
+                                    <div className="flex-1">
+                                        <h3 className="text-xl font-bold text-primary mb-2 font-cinzel">Family-Friendly Structure</h3>
+                                        <p className="text-foreground leading-relaxed mb-3">
+                                            We start together as families for worship through song. Then, kids head to our safe, nurturing Children's Ministry (led by trained volunteers) for age-appropriate Bible lessons about Jesus. Adults remain for inspiring, Bible-based preaching that's clear, relevant, and practical for everyday life.
+                                        </p>
+                                        <p className="text-sm text-muted-foreground italic leading-relaxed border-l-2 border-primary/30 pl-3">
+                                            Note: On the first and fifth Sundays of each month, children remain in the service with their families.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Biblical Teaching */}
+                            <div className="group relative bg-gradient-to-br from-card via-secondary/8 via-accent/4 to-primary/6 rounded-xl border border-primary/30 p-6 hover:border-primary/60 hover:shadow-lg transition-all duration-300">
+                                <div className="flex items-start gap-4">
+                                    <div className="relative flex-shrink-0 mt-1">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-secondary via-accent to-primary rounded-full blur opacity-40"></div>
+                                        <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-secondary via-accent to-primary flex items-center justify-center shadow-md">
+                                            <BookOpen className="w-5 h-5 text-white" strokeWidth={2.5} />
+                                        </div>
+                                    </div>
+                                    <div className="flex-1">
+                                        <h3 className="text-xl font-bold text-primary mb-2 font-cinzel">Biblical Teaching</h3>
+                                        <p className="text-foreground leading-relaxed">
+                                            Straightforward messages from Scripture that speak to real life—equipping you to know God and live boldly for Him.
                                         </p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                {/* Additional Page Blocks with enhanced styling */}
-                {otherBlocks.length > 0 && (
-                    <div className="relative rounded-3xl border-2 border-primary/50 bg-gradient-to-br from-card via-accent/10 via-secondary/8 to-card p-10 sm:p-12 lg:p-16 shadow-2xl">
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.05),transparent_70%)] rounded-3xl"></div>
-                        <div className="relative">
-                            <PageBlocks blocks={otherBlocks} settings={settings} />
+                        {/* Personal Connection */}
+                        <div className="mt-6 group relative bg-gradient-to-br from-card via-primary/12 via-accent/6 to-secondary/8 rounded-xl border-2 border-primary/50 p-6 hover:shadow-xl transition-all duration-300">
+                            <div className="flex items-start gap-4">
+                                <div className="relative flex-shrink-0 mt-1">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-primary via-accent to-secondary rounded-full blur-lg opacity-40"></div>
+                                    <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-primary via-accent to-secondary flex items-center justify-center shadow-md">
+                                        <Heart className="w-6 h-6 text-white" strokeWidth={2.5} />
+                                    </div>
+                                </div>
+                                <div className="flex-1">
+                                    <h3 className="text-xl font-bold text-primary mb-2 font-cinzel">Personal Connection</h3>
+                                    <p className="text-lg text-foreground leading-relaxed">
+                                        After service, pastors and prayer team members are available to pray with you, answer questions, or simply chat. No pressure, just care.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                )}
+
+                    {/* Map Section */}
+                    <div className="mb-12">
+                        <h2 className="text-3xl font-bold text-primary mb-6 font-cinzel text-center">Need Directions or More Info?</h2>
+                        <div className="bg-gradient-to-br from-card via-primary/8 via-accent/4 to-secondary/6 rounded-xl border-2 border-primary/50 p-6 sm:p-8">
+                            <div className="w-full h-96 rounded-lg overflow-hidden border-2 border-primary/40 bg-gradient-to-br from-muted via-primary/5 to-secondary/3 shadow-lg mb-4">
+                                <iframe
+                                    width="100%"
+                                    height="100%"
+                                    style={{ border: 0 }}
+                                    loading="lazy"
+                                    allowFullScreen
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    src={mapEmbedUrl}
+                                    title="Grace Community Church Location"
+                                />
+                            </div>
+                            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+                                <Link
+                                    href={googleMapsLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary via-secondary to-primary text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                                >
+                                    <MapPin className="w-5 h-5" />
+                                    Get Directions
+                                    <ArrowRight className="w-4 h-4" />
+                                </Link>
+                                <Link
+                                    href="https://gcchurchpa.churchcenter.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-secondary via-primary to-secondary text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                                >
+                                    <Calendar className="w-5 h-5" />
+                                    Explore Our Online Hub
+                                    <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Contact Section */}
+                    <div className="mb-12">
+                        <div className="bg-gradient-to-br from-card via-primary/12 via-accent/6 to-secondary/8 rounded-xl border-2 border-primary/50 p-8 hover:shadow-xl transition-all duration-300">
+                            <h2 className="text-2xl font-bold text-primary mb-6 font-cinzel text-center">Questions?</h2>
+                            <div className="space-y-4 max-w-2xl mx-auto">
+                                {settings?.phone && (
+                                    <div className="flex items-center justify-center gap-4">
+                                        <div className="relative flex-shrink-0">
+                                            <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full blur opacity-40"></div>
+                                            <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-md">
+                                                <Clock className="w-6 h-6 text-white" strokeWidth={2.5} />
+                                            </div>
+                                        </div>
+                                        <Link 
+                                            href={`tel:${settings.phone}`}
+                                            className="text-lg font-semibold text-foreground hover:text-primary transition-colors"
+                                        >
+                                            Call us at {settings.phone}
+                                        </Link>
+                                    </div>
+                                )}
+                                <div className="flex items-center justify-center gap-4">
+                                    <div className="relative flex-shrink-0">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-secondary to-primary rounded-full blur opacity-40"></div>
+                                        <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center shadow-md">
+                                            <Heart className="w-6 h-6 text-white" strokeWidth={2.5} />
+                                        </div>
+                                    </div>
+                                    <div className="text-lg font-semibold text-foreground">
+                                        <ContactEmailButton />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Closing Message */}
+                    <div className="text-center bg-gradient-to-br from-primary/10 via-accent/5 to-secondary/10 rounded-xl border-2 border-primary/30 p-8">
+                        <h2 className="text-3xl font-bold text-primary mb-4 font-cinzel">We're Saving a Seat for You!</h2>
+                        <p className="text-lg text-foreground mb-6 leading-relaxed">
+                            Your first visit is all about feeling at home. Come as you are—we're excited to worship with you this Sunday at 10:00 AM. See you soon!
+                        </p>
+                        <blockquote className="text-xl italic text-primary font-medium border-l-4 border-primary/50 pl-6 max-w-2xl mx-auto">
+                            "Come to me, all who labor and are heavy laden, and I will give you rest." – Matthew 11:28
+                        </blockquote>
+                    </div>
+                </div>
             </div>
         </div>
     );
 }
-

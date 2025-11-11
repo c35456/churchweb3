@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Facebook, Instagram, Youtube, MapPin, Phone, Mail, Building } from "lucide-react";
+import { Facebook, Instagram, Youtube, MapPin, Phone, Building, Mail, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ContactForm from "./ContactForm";
 
@@ -19,7 +19,6 @@ type FooterProps = {
         meetingLocation?: string;
         showMeetingLocation?: boolean;
         phone?: string;
-        email?: string;
         social?: {
             facebook?: string;
             showFacebook?: boolean;
@@ -45,39 +44,39 @@ export default function Footer(props: FooterProps) {
     const meetingLocation = settings?.meetingLocation;
     const showMeetingLocation = settings?.showMeetingLocation ?? true;
     const phone = settings?.phone || "(555) 123-4567";
-    const email = settings?.email || "info@church.org";
     const socials = settings?.social || {};
     const [isContactFormOpen, setIsContactFormOpen] = useState(false);
 
     return (
         <footer
             className={cn(
-                "mt-12 border-t border-primary/20 bg-gradient-to-br from-card via-primary/5 via-accent/2 to-secondary/3",
-                "backdrop-blur-sm supports-[backdrop-filter]:bg-card/95",
+                "mt-20 border-t-2 border-primary/20 bg-gradient-to-b from-card via-primary/5 to-card/50",
+                "backdrop-blur-sm",
                 props.className
             )}
             role="contentinfo"
         >
-            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
-                    <div>
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-4">About</h3>
-                        <div className="space-y-3">
-                            <p className="font-cinzel text-2xl font-bold text-foreground leading-tight">{churchName}</p>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
-                                A gospel centered local church serving the Souderton, Harleysville, Telford, Indian Valley area.
-                            </p>
-                        </div>
+            <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+                {/* Main Footer Content */}
+                <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 mb-10">
+                    {/* About */}
+                    <div className="sm:col-span-2 lg:col-span-1">
+                        <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-4">About</h3>
+                        <p className="font-cinzel text-2xl font-bold text-foreground leading-tight mb-3">{churchName}</p>
+                        <p className="text-base text-muted-foreground leading-relaxed">
+                            A gospel centered local church serving the Souderton, Harleysville, Telford, Indian Valley area.
+                        </p>
                     </div>
 
+                    {/* Navigation */}
                     <div>
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-4">Navigation</h3>
+                        <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-4">Navigation</h3>
                         <ul className="space-y-2.5">
                             {settings?.footerNavigation && settings.footerNavigation.length > 0 ? (
                                 settings.footerNavigation.map((link, index) => (
                                     <li key={index}>
                                         <Link 
-                                            className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" 
+                                            className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" 
                                             href={link.href}
                                         >
                                             {link.label}
@@ -85,35 +84,34 @@ export default function Footer(props: FooterProps) {
                                     </li>
                                 ))
                             ) : (
-                                // Default fallback links - Main site navigation (matches top nav)
                                 <>
                                     <li>
-                                        <Link className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" href="/">
+                                        <Link className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" href="/">
                                             Home
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" href="/beliefs">
+                                        <Link className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" href="/beliefs">
                                             Beliefs
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" href="/sermons">
+                                        <Link className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" href="/sermons">
                                             Sermons
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" href="/leadership">
+                                        <Link className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" href="/leadership">
                                             Leadership
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" href="/how-to-connect">
+                                        <Link className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" href="/how-to-connect">
                                             How to Connect
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" href="/visit">
+                                        <Link className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" href="/visit">
                                             Plan a Visit
                                         </Link>
                                     </li>
@@ -122,26 +120,28 @@ export default function Footer(props: FooterProps) {
                         </ul>
                     </div>
 
+                    {/* Resources */}
                     <div>
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-4">Resources</h3>
+                        <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-4">Resources</h3>
                         <ul className="space-y-2.5">
                             {settings?.footerResources && settings.footerResources.length > 0 ? (
                                 settings.footerResources.map((link, index) => (
                                     <li key={index}>
                                         <Link 
-                                            className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" 
+                                            className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" 
                                             href={link.href}
+                                            target={link.href.startsWith('http') ? '_blank' : undefined}
+                                            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                                         >
                                             {link.label}
                                         </Link>
                                     </li>
                                 ))
                             ) : (
-                                // Default fallback links - Additional resources (external links and policies)
                                 <>
                                     <li>
                                         <Link 
-                                            className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" 
+                                            className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" 
                                             href="https://gcchurchpa.churchcenter.com/giving"
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -151,7 +151,7 @@ export default function Footer(props: FooterProps) {
                                     </li>
                                     <li>
                                         <Link 
-                                            className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" 
+                                            className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" 
                                             href="https://gcchurchpa.churchcenter.com/calendar?view=list"
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -161,7 +161,7 @@ export default function Footer(props: FooterProps) {
                                     </li>
                                     <li>
                                         <Link 
-                                            className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" 
+                                            className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" 
                                             href="https://gcchurchpa.churchcenter.com/home"
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -170,7 +170,7 @@ export default function Footer(props: FooterProps) {
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link className="text-sm text-secondary transition-all duration-200 hover:text-primary hover:underline hover:underline-offset-4" href="/privacy">
+                                        <Link className="text-base font-semibold text-foreground transition-all duration-200 hover:text-primary hover:translate-x-1 inline-block" href="/privacy">
                                             Privacy Policy
                                         </Link>
                                     </li>
@@ -179,18 +179,19 @@ export default function Footer(props: FooterProps) {
                         </ul>
                     </div>
 
+                    {/* Contact */}
                     <div>
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-4">Contact</h3>
-                        <div className="space-y-4">
+                        <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-4">Contact</h3>
+                        <div className="space-y-3">
                             {/* Office Address */}
                             {showChurchOffice && churchOffice && (
                                 <div className="flex items-start gap-3">
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center transition-colors hover:bg-primary/15">
-                                        <Building className="w-4 h-4 text-primary" />
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/30 flex items-center justify-center">
+                                        <Building className="w-5 h-5 text-primary" />
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-xs font-bold text-primary uppercase tracking-wide mb-1">Office</div>
-                                        <address className="text-sm text-foreground not-italic leading-relaxed">
+                                        <address className="text-sm font-medium text-foreground not-italic leading-relaxed">
                                             {churchOffice.split('\n').map((line, index) => (
                                                 <span key={index}>
                                                     {line}
@@ -205,12 +206,12 @@ export default function Footer(props: FooterProps) {
                             {/* Meeting Location */}
                             {showMeetingLocation && meetingLocation && (
                                 <div className="flex items-start gap-3">
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center transition-colors hover:bg-secondary/15">
-                                        <MapPin className="w-4 h-4 text-secondary" />
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-secondary/20 to-secondary/10 border border-secondary/30 flex items-center justify-center">
+                                        <MapPin className="w-5 h-5 text-secondary" />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-xs font-bold text-primary uppercase tracking-wide mb-1">Meeting Location</div>
-                                        <address className="text-sm text-foreground not-italic leading-relaxed">
+                                        <div className="text-xs font-bold text-primary uppercase tracking-wide mb-1">Meeting</div>
+                                        <address className="text-sm font-medium text-foreground not-italic leading-relaxed">
                                             {meetingLocation.split('\n').map((line, index) => (
                                                 <span key={index}>
                                                     {line}
@@ -223,67 +224,60 @@ export default function Footer(props: FooterProps) {
                             )}
 
                             {/* Phone */}
-                            <div className="flex items-center gap-3">
-                                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center transition-colors hover:bg-primary/15">
-                                    <Phone className="w-4 h-4 text-primary" />
+                            <Link 
+                                href={`tel:${phone}`}
+                                className="flex items-center gap-3 group p-3 rounded-lg bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 hover:border-primary/40 hover:bg-gradient-to-r hover:from-primary/10 hover:to-primary/20 transition-all duration-200"
+                            >
+                                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <Phone className="w-5 h-5 text-primary" />
                                 </div>
-                                <div className="flex-1 min-w-0">
-                                    <Link 
-                                        href={`tel:${phone}`}
-                                        className="text-sm text-foreground font-medium hover:text-primary transition-colors"
-                                    >
-                                        {phone}
-                                    </Link>
-                                </div>
-                            </div>
+                                <span className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
+                                    {phone}
+                                </span>
+                            </Link>
 
-                            {/* Email - Send Message Button */}
-                            <div className="flex items-center gap-3">
-                                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center transition-colors hover:bg-secondary/15">
-                                    <Mail className="w-4 h-4 text-secondary" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <button
-                                        onClick={() => setIsContactFormOpen(true)}
-                                        className="text-sm text-foreground font-medium hover:text-primary transition-colors underline underline-offset-4 cursor-pointer"
-                                    >
-                                        Send Us A Message
-                                    </button>
-                                </div>
-                            </div>
+                            {/* Contact Button */}
+                            <button
+                                onClick={() => setIsContactFormOpen(true)}
+                                className="w-full group relative inline-flex items-center justify-center gap-2 overflow-hidden bg-gradient-to-r from-primary via-secondary to-primary text-white font-bold rounded-lg px-6 py-3.5 shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/40 active:scale-95"
+                            >
+                                <Mail className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+                                <span>Send Us A Message</span>
+                                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                                <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+                            </button>
 
                             {/* Social Media */}
                             {((socials.showFacebook ?? true) && socials.facebook) || ((socials.showInstagram ?? true) && socials.instagram) || ((socials.showYouTube ?? true) && socials.youtube) ? (
-                                <div className="pt-2">
-                                    <div className="flex items-center gap-3">
-                                        {(socials.showFacebook ?? true) && socials.facebook && (
-                                            <FooterSocialIcon href={socials.facebook} label="Facebook">
-                                                <Facebook className="h-5 w-5" />
-                                            </FooterSocialIcon>
-                                        )}
-                                        {(socials.showInstagram ?? true) && socials.instagram && (
-                                            <FooterSocialIcon href={socials.instagram} label="Instagram">
-                                                <Instagram className="h-5 w-5" />
-                                            </FooterSocialIcon>
-                                        )}
-                                        {(socials.showYouTube ?? true) && socials.youtube && (
-                                            <FooterSocialIcon href={socials.youtube} label="YouTube">
-                                                <Youtube className="h-5 w-5" />
-                                            </FooterSocialIcon>
-                                        )}
-                                    </div>
+                                <div className="pt-2 flex items-center gap-3">
+                                    {(socials.showFacebook ?? true) && socials.facebook && (
+                                        <FooterSocialIcon href={socials.facebook} label="Facebook">
+                                            <Facebook className="h-5 w-5" />
+                                        </FooterSocialIcon>
+                                    )}
+                                    {(socials.showInstagram ?? true) && socials.instagram && (
+                                        <FooterSocialIcon href={socials.instagram} label="Instagram">
+                                            <Instagram className="h-5 w-5" />
+                                        </FooterSocialIcon>
+                                    )}
+                                    {(socials.showYouTube ?? true) && socials.youtube && (
+                                        <FooterSocialIcon href={socials.youtube} label="YouTube">
+                                            <Youtube className="h-5 w-5" />
+                                        </FooterSocialIcon>
+                                    )}
                                 </div>
                             ) : null}
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-16 border-t border-border/50 pt-8">
-                    <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                        <p className="text-sm text-muted-foreground">
+                {/* Copyright Bar */}
+                <div className="pt-6 border-t-2 border-primary/20">
+                    <div className="flex flex-col items-center justify-between gap-3 sm:flex-row sm:items-center">
+                        <p className="text-sm font-semibold text-muted-foreground">
                             &copy; {year} {churchName}. All rights reserved.
                         </p>
-                        <p className="text-xs text-muted-foreground/80">Made with care for the local church.</p>
+                        <p className="text-xs text-muted-foreground/80 font-medium">Made with care for the local church.</p>
                     </div>
                 </div>
             </div>
@@ -292,7 +286,6 @@ export default function Footer(props: FooterProps) {
             <ContactForm
                 isOpen={isContactFormOpen}
                 onClose={() => setIsContactFormOpen(false)}
-                recipientEmail={email}
             />
         </footer>
     );
@@ -310,16 +303,14 @@ function FooterSocialIcon({ href, label, children }: FooterSocialIconProps) {
             href={href}
             aria-label={label}
             className={cn(
-                "group relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg",
-                "border border-primary/20 bg-card/50 backdrop-blur-sm text-foreground transition-all duration-300",
-                "hover:text-foreground hover:bg-primary/10 hover:border-primary/40 hover:scale-105",
-                "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+                "group relative inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg",
+                "border-2 border-primary/20 bg-gradient-to-br from-card/80 to-card/50 text-foreground transition-all duration-300",
+                "hover:text-white hover:bg-gradient-to-br hover:from-primary hover:to-secondary hover:border-primary/40 hover:scale-110 hover:shadow-lg hover:shadow-primary/30",
+                "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             )}
             target="_blank"
             rel="noopener noreferrer"
         >
-            {/* Subtle shimmer effect */}
-            <span className="pointer-events-none absolute inset-0 scale-0 rounded-lg bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-all duration-500 group-hover:scale-110 group-hover:opacity-100 group-hover:animate-shimmer" />
             <span className="relative z-10 transition-transform duration-300 group-hover:scale-110">{children}</span>
         </Link>
     );

@@ -94,7 +94,6 @@ export async function getSiteSettings() {
       meetingLocation: 'Dock Mennonite Academy\n144 Allentown Rd, Souderton, PA 18964',
       showMeetingLocation: true,
       phone: '215-799-2212',
-      email: 'hello@gracecommunity.org',
       social: {
         facebook: 'https://facebook.com/gracecommunity',
         showFacebook: true,

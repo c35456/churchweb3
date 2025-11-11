@@ -10,7 +10,6 @@ type PageBlocksProps = {
     blocks: PageBlock[];
     settings?: {
         phone?: string;
-        email?: string;
         churchOffice?: string;
         showChurchOffice?: boolean;
         meetingLocation?: string;
@@ -122,12 +121,10 @@ export default function PageBlocks({ blocks, settings }: PageBlocksProps) {
                                             </a>
                                         </p>
                                     )}
-                                    {settings?.email && (
-                                        <p>
-                                            <strong className="text-primary">Email:</strong>{" "}
-                                            <ContactEmailButton email={settings.email} />
-                                        </p>
-                                    )}
+                                    <p>
+                                        <strong className="text-primary">Send us a message:</strong>{" "}
+                                        <ContactEmailButton />
+                                    </p>
                                     {settings?.showChurchOffice && settings?.churchOffice && (
                                         <p>
                                             <strong className="text-primary">Office:</strong> {settings.churchOffice}

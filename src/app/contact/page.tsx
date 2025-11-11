@@ -38,8 +38,8 @@ export default async function ContactPage() {
                                 </a>
                             </p>
                             <p>
-                                <strong className="text-primary">Email:</strong>{" "}
-                                <ContactEmailButton email={settings.email || "info@church.org"} />
+                                <strong className="text-primary">Send us a message:</strong>{" "}
+                                <ContactEmailButton />
                             </p>
                         </div>
                     </div>

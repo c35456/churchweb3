@@ -4,11 +4,10 @@ import React, { useState } from "react";
 import ContactForm from "./ContactForm";
 
 type ContactEmailButtonProps = {
-    email: string;
     className?: string;
 };
 
-export default function ContactEmailButton({ email, className = "" }: ContactEmailButtonProps) {
+export default function ContactEmailButton({ className = "" }: ContactEmailButtonProps) {
     const [isContactFormOpen, setIsContactFormOpen] = useState(false);
 
     return (
@@ -23,7 +22,6 @@ export default function ContactEmailButton({ email, className = "" }: ContactEma
             <ContactForm
                 isOpen={isContactFormOpen}
                 onClose={() => setIsContactFormOpen(false)}
-                recipientEmail={email}
             />
         </>
     );

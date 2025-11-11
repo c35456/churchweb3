@@ -8,10 +8,9 @@ import { cn } from "@/lib/utils";
 type ContactFormProps = {
     isOpen: boolean;
     onClose: () => void;
-    recipientEmail?: string;
 };
 
-export default function ContactForm({ isOpen, onClose, recipientEmail }: ContactFormProps) {
+export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -34,23 +33,29 @@ export default function ContactForm({ isOpen, onClose, recipientEmail }: Contact
         setSubmitStatus("idle");
 
         try {
-            // Create mailto link with form data
-            const subject = encodeURIComponent(formData.subject || "Message from Church Website");
-            const body = encodeURIComponent(
-                `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-            );
-            const mailtoLink = `mailto:${recipientEmail || "info@church.org"}?subject=${subject}&body=${body}`;
-            
-            window.location.href = mailtoLink;
-            
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to send message');
+            }
+
             // Show success message
             setSubmitStatus("success");
             setTimeout(() => {
                 onClose();
                 setFormData({ name: "", email: "", subject: "", message: "" });
                 setSubmitStatus("idle");
-            }, 2000);
-        } catch (error) {
+            }, 3000);
+        } catch (error: any) {
+            console.error('Contact form error:', error);
             setSubmitStatus("error");
         } finally {
             setIsSubmitting(false);
@@ -184,7 +189,7 @@ export default function ContactForm({ isOpen, onClose, recipientEmail }: Contact
                                 {submitStatus === "success" && (
                                     <div className="p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg">
                                         <p className="text-sm text-green-700 dark:text-green-400 font-medium">
-                                            ✓ Your email client will open with your message ready to send!
+                                            ✓ Your message has been sent successfully! We'll get back to you soon.
                                         </p>
                                     </div>
                                 )}
@@ -192,7 +197,7 @@ export default function ContactForm({ isOpen, onClose, recipientEmail }: Contact
                                 {submitStatus === "error" && (
                                     <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg">
                                         <p className="text-sm text-red-700 dark:text-red-400 font-medium">
-                                            Something went wrong. Please try again or email us directly.
+                                            Something went wrong. Please try again or call us directly.
                                         </p>
                                     </div>
                                 )}
@@ -215,12 +220,12 @@ export default function ContactForm({ isOpen, onClose, recipientEmail }: Contact
                                         {isSubmitting ? (
                                             <>
                                                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                                                Opening Email...
+                                                Sending...
                                             </>
                                         ) : submitStatus === "success" ? (
                                             <>
                                                 <Send className="w-5 h-5" />
-                                                Message Ready!
+                                                Message Sent!
                                             </>
                                         ) : (
                                             <>
@@ -239,7 +244,7 @@ export default function ContactForm({ isOpen, onClose, recipientEmail }: Contact
                                 </div>
 
                                 <p className="text-xs text-muted-foreground text-center">
-                                    Clicking "Send Message" will open your email client with your message ready to send.
+                                    We'll respond to your message as soon as possible.
                                 </p>
                             </form>
                         </div>

@@ -116,3 +116,4 @@ export async function getAllPagesContent(): Promise<PagesContent> {
 
 export const revalidate = 60;
 
+

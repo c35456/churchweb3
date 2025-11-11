@@ -7,3 +7,4 @@ blocks:
     content: "<p>There are many ways to get involved and connect with our church community.</p>"
 ---
 
+

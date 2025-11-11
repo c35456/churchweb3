@@ -352,3 +352,4 @@ export default function Hero(props: HeroProps) {
         </section>
     );
 }
+

@@ -7,3 +7,4 @@ blocks:
     content: "<p>Discover the various ministries and ways to serve at our church.</p>"
 ---
 
+

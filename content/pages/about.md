@@ -11,3 +11,4 @@ At Grace Community Church, we believe in making and maturing disciples of Jesus 
 
 To make and mature disciples of Jesus Christ who love God and love others.
 
+

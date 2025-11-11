@@ -56,7 +56,7 @@ export default async function RootLayout({
             <body className={`${inter.variable} ${cinzel.variable} font-sans antialiased bg-gradient-to-br from-background via-primary/3 via-accent/2 via-secondary/2 to-background min-h-screen relative overflow-x-hidden`}>
                 <div className="relative z-10">
                 <ColorSystem primary={settings.primaryColor} secondary={settings.secondaryColor} accent={settings.accentColor} />
-                <Navbar settings={{ churchName: settings.churchName, logo: settings.logo, showChurchNameInNavbar: settings.showChurchNameInNavbar, sermonsUrl: settings.sermonsUrl }} />
+                <Navbar settings={{ churchName: settings.churchName, logo: settings.logo, showChurchNameInNavbar: settings.showChurchNameInNavbar }} />
                 <main className="relative">{children}</main>
                 <Footer settings={settings} />
                 </div>

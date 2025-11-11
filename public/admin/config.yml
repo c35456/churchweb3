@@ -114,3 +114,4 @@ collections:
       - { label: "Photo", name: "photo", widget: "image", required: false }
       - { label: "Bio", name: "bio", widget: "markdown" }
 
+

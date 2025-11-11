@@ -7,3 +7,4 @@ blocks:
     content: "<p>Join one of our small groups to connect with others and grow in faith together.</p>"
 ---
 
+

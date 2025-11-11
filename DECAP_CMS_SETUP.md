@@ -112,3 +112,4 @@ Images are stored in `public/uploads/` and accessible at `/uploads/filename.jpg`
 
 For more help, see: https://decapcms.org/docs/
 
+

@@ -49,18 +49,31 @@ export default function AdminPage() {
         
         window.netlifyIdentity.on('init', (user: any) => {
           console.log('Netlify Identity initialized', user);
+          
           // If there's an invite/confirmation token in the URL, handle it
           const hash = window.location.hash;
           if (hash.includes('invite_token=') || hash.includes('confirmation_token=')) {
             // The widget will handle the token automatically
-            // After successful confirmation, redirect will happen
+            // After successful confirmation, refresh user state
             window.netlifyIdentity.on('login', () => {
-              window.location.href = '/admin/';
+              // Refresh the user to get updated confirmation status
+              window.netlifyIdentity.refresh().then(() => {
+                window.location.href = '/admin/';
+              });
             });
           } else if (!user) {
             // Show login modal if no user
             window.netlifyIdentity.on('login', () => {
               window.location.href = '/admin/';
+            });
+          } else if (user && !user.email_confirmed) {
+            // User is logged in but email not confirmed - refresh to check
+            console.log('User email not confirmed, refreshing...');
+            window.netlifyIdentity.refresh().then((refreshedUser: any) => {
+              console.log('Refreshed user:', refreshedUser);
+              if (!refreshedUser || !refreshedUser.email_confirmed) {
+                console.warn('Email still not confirmed. Please confirm in Netlify dashboard.');
+              }
             });
           }
         });

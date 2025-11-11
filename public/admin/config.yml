@@ -1,6 +1,8 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: c35456/churchweb3
   branch: main
+  auth_type: pkce
 
 site_url: https://churchweb2.netlify.app
 
